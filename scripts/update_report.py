@@ -9,6 +9,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from zoneinfo import ZoneInfo
 import xml.etree.ElementTree as ET
+import macro_overview
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"docs"/"data"
@@ -366,10 +367,16 @@ def create_report(day):
         g=metrics(quotes["GOOG"]);names={"sma20":"MA20","sma50":"MA50","sma200":"MA200","ema144":"Vegas EMA144","ema169":"Vegas EMA169","rsi14":"RSI14","macd":"MACD（12,26,9）","signal":"MACD 信号","atr14":"ATR14","support":"前20日低点参考","resistance":"前20日高点参考","week":"GOOG 5日收益","month":"GOOG 21日收益"}
         for k,label in names.items():tech.append(reading("GOOG · "+label,g.get(k),day,[ysource("GOOG")] if g.get(k) is not None else [],unit="%" if k in ("week","month") else "",detail="复权日线"))
     liquid=liquidity(day);policy=macro(day,previous,fed_items)
+    overview=macro_overview.collect(day,previous.get("macroOverview",{}),read_url,strip_html)
+    f=overview["fed"]
+    policy=[x for x in policy if not x["label"].startswith("联邦基金目标利率")]
+    policy[:0]=[reading("联邦基金目标利率下限",f["low"],f["lastDate"],[f["source"]],unit="%",detail=f["result"]),reading("联邦基金目标利率上限",f["high"],f["lastDate"],[f["source"]],unit="%",detail=f["result"])]
+    rhythm_names=["恐慌抛售","底部衰竭观察","快速反弹观察","二次回踩观察","趋势确认观察","情绪过热观察"]
+    rhythm={"title":rhythm_names[phase_idx] if phase_idx>=0 else "指标分化 · 节奏待确认","detail":phase_text}
     high=sp[-1]["close"];daily=pct(high,sp[-2]["close"]);summary=f"标普500收盘 {high:,.2f}（{daily:+.2f}%）。"+("GOOG 同日正式收盘价通过双源核对。" if go["value"] is not None else "GOOG 未完成双源核对，暂不展示价格。")
     note=[f"本期成功取得 {sum(bool(x) for x in quotes.values())}/{len(quotes)} 个日线序列。","关键GOOG必须两独立来源一致；单源数据明确标记，日期不符或未收盘不归档。","阶段规则未回测；技术指标只基于复权历史，不能等同买卖信号。","未自动读取Breadth.app首页渲染仪表盘；替代指标不等于行业等权B。"]
     if WARNINGS:note.append(f"有 {len(WARNINGS)} 项来源未取得或校验失败；见 GitHub Actions 日志，不使用假值。")
-    return {"date":str(day),"createdAt":dt.datetime.now(UTC).isoformat(),"session":f"美东常规交易时段 · {close_hour(day)}:00 收盘","summary":summary,"markets":markets,"breadth":breadth,"stocks":stocks,"sectors":sectors,"liquidity":liquid,"macro":policy,"news":news,"phase":phase_text,"phaseIndex":phase_idx,"technicals":tech,"outlook":"短期条件：回踩时MA20及宽度能否保持，VIX是否抬升；中期条件：MA200、宽度与长端收益率是否共振。未回测规则不产生确定概率。","opportunities":"当前仅覆盖指定观察池；缺少最新估值财报及全市场筛选，不生成入场价、止损或目标。","discipline":"只以完成常规交易时段的数据为准；不以单日涨跌确认趋势，不把缺失数据当信号。","notes":note}
+    return {"date":str(day),"createdAt":dt.datetime.now(UTC).isoformat(),"session":f"美东常规交易时段 · {close_hour(day)}:00 收盘","summary":summary,"markets":markets,"breadth":breadth,"stocks":stocks,"sectors":sectors,"liquidity":liquid,"macro":policy,"news":news,"phase":phase_text,"phaseIndex":phase_idx,"marketRhythm":rhythm,"macroOverview":overview,"technicals":tech,"outlook":"短期条件：回踩时MA20及宽度能否保持，VIX是否抬升；中期条件：MA200、宽度与长端收益率是否共振。未回测规则不产生确定概率。","opportunities":"当前仅覆盖指定观察池；缺少最新估值财报及全市场筛选，不生成入场价、止损或目标。","discipline":"只以完成常规交易时段的数据为准；不以单日涨跌确认趋势，不把缺失数据当信号。","notes":note}
 def assert_complete(report, automated=False):
     """Fail closed for any missing mandatory series, source, or dated numeric reading."""
     day=dt.date.fromisoformat(report["date"]); errors=[]
@@ -403,6 +410,18 @@ def assert_complete(report, automated=False):
         if any("EMA8" not in x.get("detail","") for x in report.get("sectors",[]) if x.get("label","").split(" ")[0] in SECTORS):errors.append("行业 EMA8 不完整")
     for row in tech:
         if not valid(row.get("value")) or not row.get("source") or not all(has_source(z) for z in row["source"]) or row.get("at")!=str(day):errors.append("技术指标无有效数据 "+row.get("label",""))
+    overview=report.get("macroOverview",{})
+    for k in ("fed","cpi","pce"):
+        x=overview.get(k,{})
+        if not x or not all(has_source(x.get(z)) for z in ("source","scheduleSource")):errors.append("顶部宏观缺来源 "+k);continue
+        try:
+            date_key="lastDate" if k=="fed" else "releaseDate"
+            if dt.date.fromisoformat(x[date_key])>day or dt.date.fromisoformat(x["nextAt"][:10])<=day:raise ValueError()
+            if k=="fed":
+                if not all(valid(x.get(y)) for y in ("low","high","changeBp")) or not x.get("result") or not x.get("stance") or not x.get("nextStart"):raise ValueError()
+            elif not all(valid(x.get(y)) for y in ("headlineYoY","coreYoY","headlineMoM","coreMoM")) or not x.get("period") or not x.get("nextPeriod"):raise ValueError()
+        except (KeyError,ValueError,TypeError):errors.append("顶部宏观数值或日期不合法 "+k)
+    if not report.get("marketRhythm",{}).get("title") or not report.get("marketRhythm",{}).get("detail"):errors.append("缺少市场节奏")
     if errors:raise ValueError("日报不完整，拒绝发布：\n"+"\n".join(errors))
 def main():
     args=argparse.ArgumentParser();args.add_argument("--date",help="指定已结束的美国交易日 YYYY-MM-DD");args.add_argument("--force-index",action="store_true",help="只重建已有历史日期索引");x=args.parse_args()

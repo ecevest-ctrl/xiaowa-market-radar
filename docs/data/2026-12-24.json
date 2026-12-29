@@ -723,5 +723,69 @@
     "行业ETF不同来源的盘中及收盘快照有差异，采用明确标注正式收盘的来源；未交叉一致者标单源。",
     "周频或事件型数据使用当日已公布的最近观察日，不用日报日期替代数据日期。"
   ],
-  "revisedAt": "2026-12-29"
+  "revisedAt": "2026-12-29",
+  "macroOverview": {
+    "fed": {
+      "stance": "加息阶段",
+      "result": "加息 25bp",
+      "low": 4,
+      "high": 4.25,
+      "changeBp": 25,
+      "lastDate": "2026-12-09",
+      "source": {
+        "name": "Federal Reserve · FOMC 声明",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2"
+      },
+      "nextStart": "2027-01-26",
+      "nextDate": "2027-01-27",
+      "nextAt": "2027-01-27T14:00:00-05:00",
+      "scheduleSource": {
+        "name": "Federal Reserve · 会议日历",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
+      },
+      "checkedDate": "2026-12-29"
+    },
+    "cpi": {
+      "period": "2026-11",
+      "releaseDate": "2026-12-10",
+      "headlineYoY": 3.7,
+      "coreYoY": 2.9,
+      "headlineMoM": -0.1,
+      "coreMoM": 0.2,
+      "source": {
+        "name": "BLS · CPI 原始发布",
+        "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm"
+      },
+      "nextAt": "2027-01-13T08:30:00-05:00",
+      "nextPeriod": "2026-12",
+      "scheduleSource": {
+        "name": "BLS · 发布日历",
+        "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+      },
+      "checkedDate": "2026-12-29"
+    },
+    "pce": {
+      "period": "2026-11",
+      "releaseDate": "2026-12-23",
+      "headlineYoY": 3.8,
+      "coreYoY": 3.4,
+      "headlineMoM": 0.1,
+      "coreMoM": 0.2,
+      "source": {
+        "name": "BEA · PCE 原始发布",
+        "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
+      },
+      "nextAt": "2027-01-28T08:30:00-05:00",
+      "nextPeriod": "2026-12",
+      "scheduleSource": {
+        "name": "BEA · 发布日历",
+        "url": "https://www.bea.gov/news/schedule/next-year"
+      },
+      "checkedDate": "2026-12-29"
+    }
+  },
+  "marketRhythm": {
+    "title": "节前反弹 · 趋势待确认",
+    "detail": "VIX 较低，贪婪指数中性，标普宽度略过半；节前上涨未获得足够的成交和均线确认。"
+  }
 }
