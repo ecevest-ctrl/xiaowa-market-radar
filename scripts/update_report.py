@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 import xml.etree.ElementTree as ET
 import macro_overview
 import sector_trends
+import bottom_scanner
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"docs"/"data"
@@ -357,6 +358,12 @@ def create_report(day):
     b=next((r["value"] for r in breadth if r["label"]==BREADTH[0]),None)
     spm=metrics(sp);vix=next((x["value"] for x in markets if x["label"]=="VIX"),None);phase_idx,phase_text=phase(spm,b,vix,sp[-1]["adj"])
     previous=prior_report(day)
+    universe=bottom_scanner.rank_table(read_url(bottom_scanner.RANK_URL),day)
+    ticker=lambda s:s.replace(".","-")
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        scan_rows=dict(zip(universe,pool.map(lambda s:quotes.get(ticker(s)) or yahoo(ticker(s),day),universe)))
+    prior=[json.loads(p.read_text()) for p in sorted(DATA.glob("????-??-??.json"),reverse=True) if p.stem<str(day)][:4]
+    scanner=bottom_scanner.build(day,universe,{"name":"Altstation 市值排名","url":bottom_scanner.RANK_URL,"date":str(day)},scan_rows,{s:ysource(ticker(s)) for s in universe},[{"date":str(day),"breadth":breadth},*prior],is_session)
     fed_items=attempt("Federal Reserve资讯",lambda:rss(FED_RSS,"Federal Reserve"),[])
     feeds=fed_items+attempt("Yahoo Finance 新闻",lambda:rss("https://finance.yahoo.com/rss/headline?s=GOOG,MSFT,NVDA,AVGO,META,AMZN,SPY","Yahoo Finance"),[])
     news=[];seen=set();cutoff=dt.datetime.combine(day,dt.time(close_hour(day),0),NY)
@@ -378,7 +385,7 @@ def create_report(day):
     high=sp[-1]["close"];daily=pct(high,sp[-2]["close"]);summary=f"标普500收盘 {high:,.2f}（{daily:+.2f}%）。"+("GOOG 同日正式收盘价通过双源核对。" if go["value"] is not None else "GOOG 未完成双源核对，暂不展示价格。")
     note=[f"本期成功取得 {sum(bool(x) for x in quotes.values())}/{len(quotes)} 个日线序列。","关键GOOG必须两独立来源一致；单源数据明确标记，日期不符或未收盘不归档。","阶段规则未回测；技术指标只基于复权历史，不能等同买卖信号。","未自动读取Breadth.app首页渲染仪表盘；替代指标不等于行业等权B。"]
     if WARNINGS:note.append(f"有 {len(WARNINGS)} 项来源未取得或校验失败；见 GitHub Actions 日志，不使用假值。")
-    return {"date":str(day),"createdAt":dt.datetime.now(UTC).isoformat(),"session":f"美东常规交易时段 · {close_hour(day)}:00 收盘","summary":summary,"markets":markets,"breadth":breadth,"stocks":stocks,"sectors":sectors,"sectorTrends":trends,"liquidity":liquid,"macro":policy,"news":news,"phase":phase_text,"phaseIndex":phase_idx,"marketRhythm":rhythm,"macroOverview":overview,"technicals":tech,"outlook":"短期条件：回踩时MA20及宽度能否保持，VIX是否抬升；中期条件：MA200、宽度与长端收益率是否共振。未回测规则不产生确定概率。","opportunities":"当前仅覆盖指定观察池；缺少最新估值财报及全市场筛选，不生成入场价、止损或目标。","discipline":"只以完成常规交易时段的数据为准；不以单日涨跌确认趋势，不把缺失数据当信号。","notes":note}
+    return {"date":str(day),"createdAt":dt.datetime.now(UTC).isoformat(),"session":f"美东常规交易时段 · {close_hour(day)}:00 收盘","summary":summary,"markets":markets,"breadth":breadth,"stocks":stocks,"sectors":sectors,"sectorTrends":trends,"bottomScanner":scanner,"liquidity":liquid,"macro":policy,"news":news,"phase":phase_text,"phaseIndex":phase_idx,"marketRhythm":rhythm,"macroOverview":overview,"technicals":tech,"outlook":"短期条件：回踩时MA20及宽度能否保持，VIX是否抬升；中期条件：MA200、宽度与长端收益率是否共振。未回测规则不产生确定概率。","opportunities":"当前仅覆盖指定观察池；缺少最新估值财报及全市场筛选，不生成入场价、止损或目标。","discipline":"只以完成常规交易时段的数据为准；不以单日涨跌确认趋势，不把缺失数据当信号。","notes":note}
 def assert_complete(report, automated=False):
     """Fail closed for any missing mandatory series, source, or dated numeric reading."""
     day=dt.date.fromisoformat(report["date"]); errors=[]
@@ -426,6 +433,8 @@ def assert_complete(report, automated=False):
     if not report.get("marketRhythm",{}).get("title") or not report.get("marketRhythm",{}).get("detail"):errors.append("缺少市场节奏")
     try:sector_trends.validate(report.get("sectorTrends"),day,SECTORS,is_session)
     except (ValueError,KeyError,TypeError) as exc:errors.append("行业趋势不完整："+str(exc))
+    try:bottom_scanner.validate(report.get("bottomScanner"),day,is_session)
+    except (ValueError,KeyError,TypeError) as exc:errors.append("TOP30 扫描不完整："+str(exc))
     if errors:raise ValueError("日报不完整，拒绝发布：\n"+"\n".join(errors))
 def main():
     args=argparse.ArgumentParser();args.add_argument("--date",help="指定已结束的美国交易日 YYYY-MM-DD");args.add_argument("--force-index",action="store_true",help="只重建已有历史日期索引");x=args.parse_args()

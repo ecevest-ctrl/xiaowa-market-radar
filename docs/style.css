@@ -219,3 +219,14 @@ button,select{-webkit-tap-highlight-color:transparent}
  .rotation-bar{height:6px;margin:5px 0 7px}.rotation-bar i{height:6px}.rotation-bar::before{height:10px}
 }
 @media(max-width:350px){.rotation-title{flex-wrap:wrap}.rotation-outcome b{font-size:14px}.rotation-tile{padding:9px 7px}}
+.scan-group h3{font-size:15px;margin:4px 0 8px}
+.scan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:9px;padding:8px 0}
+.scan-card{min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px}
+.scan-title{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.scan-title strong{font-size:18px}
+.scan-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 8px}
+.scan-values small,.scan-values b,.scan-note{display:block}
+.scan-values small,.scan-note{font-size:11px;color:var(--muted);line-height:1.6}
+.scan-values b{font-variant-numeric:tabular-nums;font-size:15px}
+.scan-card a{font-size:11px;display:inline-block;margin-top:5px}
+@media(max-width:550px){.scan-grid{grid-template-columns:1fr}.scan-card{padding:10px 12px}}
