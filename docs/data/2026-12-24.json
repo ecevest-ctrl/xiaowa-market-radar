@@ -1,0 +1,556 @@
+{
+  "date": "2026-12-24",
+  "createdAt": "2026-12-29T02:44:00Z",
+  "session": "圣诞前夕 · 美东13:00提前收盘",
+  "summary": "节前交易缩短，三大指数上扬。标普500周内上涨约1.8%，但成交偏低，不能仅凭节前上涨确认中期趋势。",
+  "markets": [
+    {
+      "label": "标普500",
+      "value": 7430.93,
+      "change": 0.71,
+      "unit": "",
+      "source": [
+        {
+          "name": "AP 收盘报道",
+          "url": "https://apnews.com/article/dcbd87ad2f33878336d558458af1d023"
+        },
+        {
+          "name": "WSJ 收盘报道",
+          "url": "https://www.wsj.com/finance/stocks/u-s-stocks-climb-as-santa-rally-window-opens-1151efde"
+        }
+      ],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "纳斯达克综合",
+      "value": 25187.15,
+      "change": 0.63,
+      "unit": "",
+      "source": [
+        {
+          "name": "AP 收盘报道",
+          "url": "https://apnews.com/article/dcbd87ad2f33878336d558458af1d023"
+        },
+        {
+          "name": "Reuters 收盘报道",
+          "url": "https://www.reuters.com/world/china/us-stock-futures-edge-higher-us-china-trade-truce-lifts-sentiment-2026-12-24/"
+        }
+      ],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "纳指100",
+      "value": 28003.51,
+      "change": 0.5,
+      "unit": "",
+      "source": [
+        {
+          "name": "Investing.com",
+          "url": "https://www.investing.com/indices/nq-100-historical-data"
+        },
+        {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/%5ENDX/history/"
+        }
+      ],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "道琼斯",
+      "value": 50539.15,
+      "change": 0.86,
+      "unit": "",
+      "source": [
+        {
+          "name": "AP 收盘报道",
+          "url": "https://apnews.com/article/dcbd87ad2f33878336d558458af1d023"
+        },
+        {
+          "name": "Reuters 收盘报道",
+          "url": "https://www.reuters.com/world/china/us-stock-futures-edge-higher-us-china-trade-truce-lifts-sentiment-2026-12-24/"
+        }
+      ],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "罗素2000",
+      "value": 2701.4,
+      "change": 0.47,
+      "unit": "",
+      "source": [
+        {
+          "name": "AP 收盘报道",
+          "url": "https://apnews.com/article/dcbd87ad2f33878336d558458af1d023"
+        }
+      ],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "VIX",
+      "value": 14.82,
+      "change": -5.48,
+      "unit": "",
+      "source": [
+        {
+          "name": "Yahoo Finance · Cboe",
+          "url": "https://au.finance.yahoo.com/quote/%5EVIX/history/"
+        }
+      ],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "10年美债",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "费城半导体指数",
+      "value": 9743.25,
+      "change": -0.9,
+      "unit": "",
+      "source": [
+        {
+          "name": "Nasdaq 官方指数历史",
+          "url": "https://indexes.nasdaq.com/Index/History/SOX"
+        }
+      ],
+      "at": "2026-12-24",
+      "detail": ""
+    }
+  ],
+  "breadth": [
+    {
+      "label": "标普500 高于 MA50",
+      "value": 52.3,
+      "change": null,
+      "unit": "%",
+      "source": [
+        {
+          "name": "MarketGrep · 12/24 收盘",
+          "url": "https://www.marketgrep.com/archive/2026-12-28"
+        }
+      ],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "标普500 高于 MA200",
+      "value": 57.5,
+      "change": null,
+      "unit": "%",
+      "source": [
+        {
+          "name": "MarketGrep · 12/24 收盘",
+          "url": "https://www.marketgrep.com/archive/2026-12-28"
+        }
+      ],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "标普500 高于 MA20",
+      "value": 62.4,
+      "change": null,
+      "unit": "%",
+      "source": [
+        {
+          "name": "MarketGrep · 12/24 收盘",
+          "url": "https://www.marketgrep.com/archive/2026-12-28"
+        }
+      ],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "纳指100 高于 MA50",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "纳指100 高于 MA20",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "McClellan Oscillator",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "CNN 恐慌贪婪指数",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    }
+  ],
+  "stocks": [
+    {
+      "label": "GOOG",
+      "value": 289.2,
+      "change": 1.3,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/GOOG/"
+        },
+        {
+          "name": "Investing.com",
+          "url": "https://www.investing.com/equities/google-inc-c-historical-data"
+        }
+      ],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "MSFT",
+      "value": 466.63,
+      "change": 1.4,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Investing.com",
+          "url": "https://www.investing.com/equities/microsoft-corp-historical-data"
+        },
+        {
+          "name": "FinanceCharts",
+          "url": "https://www.financecharts.com/compare/NVDA%2CMSFT%2CGOOGL%2CAMZN%2CAVGO%2CAAPL%2CGOOG%2CLLY/summary/price"
+        }
+      ],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "AMZN",
+      "value": 274.21,
+      "change": 0.35,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Investing.com",
+          "url": "https://www.investing.com/equities/amazon-com-inc-historical-data"
+        }
+      ],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "NVDA",
+      "value": 141.83,
+      "change": 0.72,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/NVDA/history/"
+        },
+        {
+          "name": "Investing.com",
+          "url": "https://www.investing.com/equities/nvidia-corp-historical-data?symbol=NVDA"
+        }
+      ],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "AVGO",
+      "value": 398.38,
+      "change": -0.32,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/AVGO/history/"
+        }
+      ],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "META",
+      "value": 736.89,
+      "change": 0.91,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/META/history/"
+        },
+        {
+          "name": "Investing.com",
+          "url": "https://www.investing.com/equities/facebook-inc-historical-data"
+        }
+      ],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "AAPL",
+      "value": 345.67,
+      "change": 0.95,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/AAPL/history/"
+        },
+        {
+          "name": "Investing.com",
+          "url": "https://www.investing.com/equities/apple-computer-inc-historical-data?interval_sec=Monthly"
+        }
+      ],
+      "at": "2026-12-24",
+      "detail": ""
+    }
+  ],
+  "sectors": [
+    {
+      "label": "XLC 通信服务",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "XLE 能源",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "XLI 工业",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "XLK 信息技术",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "XLF 金融",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "XLY 可选消费",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "XLP 必需消费",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "XLV 医疗",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "XLB 原材料",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "XLU 公用事业",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "XLRE 房地产",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    }
+  ],
+  "liquidity": [
+    {
+      "label": "美联储总资产（十亿美元）",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "财政部TGA（十亿美元）",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "隔夜逆回购（十亿美元）",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    },
+    {
+      "label": "净流动性代理（十亿美元）",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    }
+  ],
+  "macro": [
+    {
+      "label": "联邦基金目标利率下限",
+      "value": 4,
+      "change": null,
+      "unit": "%",
+      "source": [
+        {
+          "name": "Federal Reserve · 声明",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+        }
+      ],
+      "at": "2026-12-09",
+      "detail": "12月会议加息25基点"
+    },
+    {
+      "label": "联邦基金目标利率上限",
+      "value": 4.25,
+      "change": null,
+      "unit": "%",
+      "source": [
+        {
+          "name": "Federal Reserve · 声明",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+        }
+      ],
+      "at": "2026-12-09",
+      "detail": ""
+    },
+    {
+      "label": "2027年末利率预期中位数",
+      "value": 4.6,
+      "change": null,
+      "unit": "%",
+      "source": [
+        {
+          "name": "Federal Reserve · SEP",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+        }
+      ],
+      "at": "2026-12-09",
+      "detail": "SEP预测，非承诺"
+    },
+    {
+      "label": "2028年末利率预期中位数",
+      "value": 4.1,
+      "change": null,
+      "unit": "%",
+      "source": [
+        {
+          "name": "Federal Reserve · SEP",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+        }
+      ],
+      "at": "2026-12-09",
+      "detail": ""
+    },
+    {
+      "label": "最新 FedWatch 概率",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-24",
+      "detail": ""
+    }
+  ],
+  "news": [
+    {
+      "title": "节前美股上行，科技权重股支持指数",
+      "note": "美中贸易休战延长，节前交投清淡；通信服务板块表现较强。",
+      "source": {
+        "name": "Reuters 收盘报道",
+        "url": "https://www.reuters.com/world/china/us-stock-futures-edge-higher-us-china-trade-truce-lifts-sentiment-2026-12-24/"
+      },
+      "at": "2026-12-24"
+    }
+  ],
+  "phase": "近期反弹观察，完整日线未取得，不强制指定六阶段之一。",
+  "outlook": "短期：节前上涨后仍需观察正常成交恢复后的表现。中期：等待均线和市场宽度进一步确认。",
+  "opportunities": "暂不发布个股筛选。",
+  "discipline": "节前缩短交易日的成交量不可与完整交易日直接比较。",
+  "notes": [
+    "历史回填，非当日发布。12月25日为圣诞节休市，26、27日为周末；24日是28日前一交易日。",
+    "缺失数据留空，部分指标仅有单一来源。"
+  ]
+}

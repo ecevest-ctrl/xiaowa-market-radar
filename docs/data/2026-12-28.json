@@ -1,0 +1,623 @@
+{
+  "date": "2026-12-28",
+  "createdAt": "2026-12-29T02:44:00Z",
+  "session": "常规交易日 · 美东16:00收盘",
+  "summary": "大型科技股拖累指数，标普小幅回落，GOOG 下跌1.19%。宽度仍有约半数成分股站在50日均线上，单日回落尚不足以确认反转。",
+  "markets": [
+    {
+      "label": "标普500",
+      "value": 7418.97,
+      "change": -0.16,
+      "unit": "",
+      "source": [
+        {
+          "name": "AP 收盘报道",
+          "url": "https://apnews.com/article/1ddfc7c05f6a6ae4723282764044f2be"
+        },
+        {
+          "name": "WSJ 收盘报道",
+          "url": "https://www.wsj.com/finance/stocks/u-s-stocks-decline-slightly-after-cuba-strike-2604b96a"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "纳斯达克综合",
+      "value": 25090.63,
+      "change": -0.38,
+      "unit": "",
+      "source": [
+        {
+          "name": "AP 收盘报道",
+          "url": "https://apnews.com/article/1ddfc7c05f6a6ae4723282764044f2be"
+        },
+        {
+          "name": "WSJ 收盘报道",
+          "url": "https://www.wsj.com/finance/stocks/u-s-stocks-decline-slightly-after-cuba-strike-2604b96a"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "纳指100",
+      "value": 27924.64,
+      "change": -0.28,
+      "unit": "",
+      "source": [
+        {
+          "name": "Investing.com",
+          "url": "https://www.investing.com/indices/nq-100-historical-data"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "道琼斯",
+      "value": 50481.92,
+      "change": -0.11,
+      "unit": "",
+      "source": [
+        {
+          "name": "AP 收盘报道",
+          "url": "https://apnews.com/article/1ddfc7c05f6a6ae4723282764044f2be"
+        },
+        {
+          "name": "WSJ 收盘报道",
+          "url": "https://www.wsj.com/finance/stocks/u-s-stocks-decline-slightly-after-cuba-strike-2604b96a"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "罗素2000",
+      "value": 2692.19,
+      "change": -0.34,
+      "unit": "",
+      "source": [
+        {
+          "name": "AP 收盘报道",
+          "url": "https://apnews.com/article/1ddfc7c05f6a6ae4723282764044f2be"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "VIX",
+      "value": 15.43,
+      "change": 4.12,
+      "unit": "",
+      "source": [
+        {
+          "name": "Yahoo Finance · Cboe",
+          "url": "https://au.finance.yahoo.com/quote/%5EVIX/history/"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "10年美债",
+      "value": 5.035,
+      "change": null,
+      "unit": "%",
+      "source": [
+        {
+          "name": "WSJ 收盘报道",
+          "url": "https://www.wsj.com/finance/stocks/u-s-stocks-decline-slightly-after-cuba-strike-2604b96a"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "费城半导体指数",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-28",
+      "detail": ""
+    }
+  ],
+  "breadth": [
+    {
+      "label": "标普500 高于 MA50",
+      "value": 51.5,
+      "change": null,
+      "unit": "%",
+      "source": [
+        {
+          "name": "Dexter Chia · 收盘宽度",
+          "url": "https://ai.dexterchia.com/us-market"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": "259/503 · WatchTower 报52%（整数口径）"
+    },
+    {
+      "label": "标普500 高于 MA200",
+      "value": 57.9,
+      "change": null,
+      "unit": "%",
+      "source": [
+        {
+          "name": "Dexter Chia · 收盘宽度",
+          "url": "https://ai.dexterchia.com/us-market"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": "291/503 · WatchTower 报58%（整数口径）"
+    },
+    {
+      "label": "标普500 高于 MA20",
+      "value": 66,
+      "change": null,
+      "unit": "%",
+      "source": [
+        {
+          "name": "WatchTower · 收盘宽度",
+          "url": "https://watchtowerterminal.com/market-breadth/"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "纳指100 高于 MA50",
+      "value": 47,
+      "change": null,
+      "unit": "%",
+      "source": [
+        {
+          "name": "WatchTower · 收盘宽度",
+          "url": "https://watchtowerterminal.com/market-breadth/"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "纳指100 高于 MA20",
+      "value": 69,
+      "change": null,
+      "unit": "%",
+      "source": [
+        {
+          "name": "WatchTower · 收盘宽度",
+          "url": "https://watchtowerterminal.com/market-breadth/"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "McClellan Oscillator",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "标普500上涨家数",
+      "value": 246,
+      "change": null,
+      "unit": "",
+      "source": [
+        {
+          "name": "WatchTower · 收盘宽度",
+          "url": "https://watchtowerterminal.com/market-breadth/"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "标普500下跌家数",
+      "value": 256,
+      "change": null,
+      "unit": "",
+      "source": [
+        {
+          "name": "WatchTower · 收盘宽度",
+          "url": "https://watchtowerterminal.com/market-breadth/"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "CNN 恐慌贪婪指数",
+      "value": 53,
+      "change": null,
+      "unit": "/100",
+      "source": [
+        {
+          "name": "Dexter Chia · 收盘宽度",
+          "url": "https://ai.dexterchia.com/us-market"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": "中性"
+    }
+  ],
+  "stocks": [
+    {
+      "label": "GOOG",
+      "value": 285.76,
+      "change": -1.19,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/GOOG/"
+        },
+        {
+          "name": "Investing.com",
+          "url": "https://www.investing.com/equities/google-inc-c-historical-data"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": "开盘285.30 · 高287.00 · 低283.04 · 前收289.20（Yahoo）"
+    },
+    {
+      "label": "MSFT",
+      "value": 463.73,
+      "change": -0.62,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Investing.com",
+          "url": "https://www.investing.com/equities/microsoft-corp-historical-data"
+        },
+        {
+          "name": "FinanceCharts",
+          "url": "https://www.financecharts.com/compare/NVDA%2CMSFT%2CGOOGL%2CAMZN%2CAVGO%2CAAPL%2CGOOG%2CLLY/summary/price"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "AMZN",
+      "value": 274.04,
+      "change": -0.06,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/AMZN/history/"
+        },
+        {
+          "name": "Investing.com",
+          "url": "https://www.investing.com/equities/amazon-com-inc-historical-data"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "NVDA",
+      "value": 141.85,
+      "change": 0.01,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/NVDA/history/"
+        },
+        {
+          "name": "Investing.com",
+          "url": "https://www.investing.com/equities/nvidia-corp-historical-data?symbol=NVDA"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "AVGO",
+      "value": 404.12,
+      "change": 1.44,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/AVGO/history/"
+        },
+        {
+          "name": "Investing.com",
+          "url": "https://www.investing.com/equities/avago-technologies-historical-data"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "META",
+      "value": 729.11,
+      "change": -1.06,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/META/history/"
+        },
+        {
+          "name": "StockTitan",
+          "url": "https://www.stocktitan.net/overview/META/"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "AAPL",
+      "value": 343.76,
+      "change": -0.55,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/AAPL/history/"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": ""
+    }
+  ],
+  "sectors": [
+    {
+      "label": "XLC 通信服务",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "XLE 能源",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "XLI 工业",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "XLK 信息技术",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "XLF 金融",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "XLY 可选消费",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "XLP 必需消费",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "XLV 医疗",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "XLB 原材料",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "XLU 公用事业",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "XLRE 房地产",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-28",
+      "detail": ""
+    }
+  ],
+  "liquidity": [
+    {
+      "label": "美联储总资产（十亿美元）",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "财政部TGA（十亿美元）",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "隔夜逆回购（十亿美元）",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "净流动性代理（十亿美元）",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-28",
+      "detail": ""
+    }
+  ],
+  "macro": [
+    {
+      "label": "联邦基金目标利率下限",
+      "value": 4,
+      "change": null,
+      "unit": "%",
+      "source": [
+        {
+          "name": "Federal Reserve · 声明",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+        }
+      ],
+      "at": "2026-12-09",
+      "detail": "12月会议加息25基点"
+    },
+    {
+      "label": "联邦基金目标利率上限",
+      "value": 4.25,
+      "change": null,
+      "unit": "%",
+      "source": [
+        {
+          "name": "Federal Reserve · 声明",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+        }
+      ],
+      "at": "2026-12-09",
+      "detail": ""
+    },
+    {
+      "label": "2027年末利率预期中位数",
+      "value": 4.6,
+      "change": null,
+      "unit": "%",
+      "source": [
+        {
+          "name": "Federal Reserve · SEP",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+        }
+      ],
+      "at": "2026-12-09",
+      "detail": "SEP预测，非承诺"
+    },
+    {
+      "label": "2028年末利率预期中位数",
+      "value": 4.1,
+      "change": null,
+      "unit": "%",
+      "source": [
+        {
+          "name": "Federal Reserve · SEP",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+        }
+      ],
+      "at": "2026-12-09",
+      "detail": ""
+    },
+    {
+      "label": "最新 FedWatch 概率",
+      "value": null,
+      "change": null,
+      "unit": "",
+      "source": [],
+      "at": "2026-12-28",
+      "detail": ""
+    },
+    {
+      "label": "2年美债",
+      "value": 4.854,
+      "change": null,
+      "unit": "%",
+      "source": [
+        {
+          "name": "WSJ 收盘报道",
+          "url": "https://www.wsj.com/finance/stocks/u-s-stocks-decline-slightly-after-cuba-strike-2604b96a"
+        }
+      ],
+      "at": "2026-12-28",
+      "detail": ""
+    }
+  ],
+  "news": [
+    {
+      "title": "年末科技股回调，美股主要指数小幅收低",
+      "note": "纳指跌幅大于标普；市场在此前上涨后回吐部分涨幅。",
+      "source": {
+        "name": "AP 收盘报道",
+        "url": "https://apnews.com/article/1ddfc7c05f6a6ae4723282764044f2be"
+      },
+      "at": "2026-12-28"
+    },
+    {
+      "title": "市场关注联储12月会议纪要",
+      "note": "市场仍关注通胀黏性和2027年利率路径；纪要尚未公布。",
+      "source": {
+        "name": "Reuters",
+        "url": "https://www.reuters.com/business/wall-st-week-ahead-investors-eye-fed-minutes-close-out-volatile-us-stocks-year-2026-12-28/"
+      },
+      "at": "2026-12-28"
+    }
+  ],
+  "phase": "反弹后的回落观察；仅凭单日跌幅不能确认二次回踩或趋势反转。",
+  "outlook": "短期：观察反弹后承接与宽度是否同步改善。中期：长端利率约5.035%，估值压力仍在；缺少完整均线序列，不确认中期方向。",
+  "opportunities": "重点观察 GOOG 与大型科技股的相对强弱；未取得完整复权日线和关键指标，不生成筛选结果。",
+  "discipline": "不把单日涨跌当作趋势反转；收盘价与夜盘报价严格分开，缺失指标不产生交易信号。",
+  "notes": [
+    "GOOG 与标普、纳指综合、道指收盘价已交叉核对。",
+    "行业ETF、资金流动性、部分宽度与技术指标尚未取得可靠同日读数，留空。",
+    "宽度各供应商定义可能不同。12月28日与24日宽度不同来源，不据此计算精确日变动。"
+  ]
+}

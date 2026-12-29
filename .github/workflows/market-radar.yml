@@ -1,0 +1,62 @@
+name: 更新并发布市场日报
+on:
+  workflow_dispatch:
+  schedule:
+    # UTC 00:37 = 新加坡 08:37；对应美股周一至周五收盘后的次日晨间。
+    - cron: '37 0 * * 2-6'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/market-radar.yml'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: market-radar-pages
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify archive logic and seed reports
+        run: python -m unittest discover -s tests -v
+      - name: Collect latest completed session
+        # Initial push publishes the bundled verified history even if upstream APIs are down.
+        if: github.event_name != 'push'
+        env:
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+        run: python scripts/update_report.py
+      - name: Commit new immutable archive
+        if: github.event_name != 'push'
+        run: |
+          git add docs/data
+          if ! git diff --cached --quiet; then
+            git config user.name "market-radar[bot]"
+            git config user.email "market-radar[bot]@users.noreply.github.com"
+            git commit -m "Archive verified market session"
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+  deploy:
+    needs: archive
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
