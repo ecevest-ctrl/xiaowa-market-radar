@@ -93,6 +93,24 @@ function sectorRotation(r){
  const breadthDetails=more("查看市场宽度和情绪明细",rows(r.breadth));
  return section("sectors","行业趋势与轮动",put(el("div","rotation-body"),summary,grid,more("计算口径与数据来源",details),sectorQuotes,breadthDetails),"11 大行业 · 按近5日相对大盘表现排序");
 }
+function signalReplay(data){
+ const signalDates=[...new Set(data.signals.map(x=>x.date))].sort().reverse();
+ const count=data.sessions.filter(x=>x.gate==="active").length;
+ const summary=put(el("article","rotation-summary"),el("p","","近两个月 · "+data.signals.length+" 次策略触发"),el("div","rotation-key",data.start+" 至 "+data.end+" · "+data.sessions.length+" 个交易日 · "+count+" 日低位窗口"));
+ const groups=el("div","rotation-body");
+ for(const date of signalDates){
+  const hits=data.signals.filter(x=>x.date===date);
+  const grid=el("div","scan-grid");
+  for(const x of hits){
+   const p=x.pattern;
+   const item=put(el("article","scan-card"),put(el("div","scan-title"),el("strong","",x.symbol),el("span","positive","历史触发")),put(el("div","scan-values"),...[[ "触发收盘",x.close],["MA5",x.ma5],["EMA5",x.ema5]].map(([k,v])=>put(el("div"),el("small","",k),el("b","",v.toFixed(2))))),el("small","scan-note","底分型 "+p.bottomDate+" · 前高回撤 "+p.drawdown.toFixed(2)+"%"),el("small","scan-note","破线 "+p.breakDate+" · 拐头确认 "+p.triggerDate),el("small","scan-note","当日市场宽度 "+percent(x.breadth)+" · 窗口最低 "+percent(x.windowLow.value)),sourceLink(x.source));
+   put(grid,item);
+  }
+  put(groups,more(date+" · "+hits.length+" 个策略触发",grid,...hits[0].windowLow.source.map(sourceLink)));
+ }
+ const detail=put(el("div","rotation-data"),el("p","note","固定2026-12-28市值前30家公司，非每日历史市值池。低位窗口内全部使用40日连续历史复权日线且仅使用截至当日的数据。窗口关闭时无需个股形态即可排除完整策略触发；12月11日以后另有完整技术扫描，此前不冒充技术形态回测。宽度使用有日期的MarketGrep记录，12月22日使用Investing.com S5FI。不同来源可能有小幅口径差异。历史触发收盘价不等于可实现成交价，不是回报模拟。"),sourceLink(data.rankSource),...data.breadth.filter(x=>x.value<=35).map(x=>put(el("div","report-source"),el("span","",x.date+" · "+percent(x.value)),sourceLink(x.source))));
+ return put(el("div","rotation-body"),summary,groups,more("回放口径与大盘低位证据",detail));
+}
 function bottomSignals(r){
  const d=r.bottomScanner,g=d.gate,items=d.items,active=g.state==="active";
  const today=g.readings.find(x=>x.date===r.date),watch=items.filter(x=>x.state==="watch"),turn=items.filter(x=>x.state==="turn"),cancelled=items.filter(x=>x.state==="invalidated"),trigger=items.filter(x=>x.state==="trigger"),prior=items.filter(x=>x.state==="confirmed");
@@ -114,7 +132,7 @@ function bottomSignals(r){
  const state=active?"低位过滤已开启":g.state==="inactive"?"低位过滤未满足":"低位过滤尚未确认";
  const heading=put(el("div","rotation-summary"),el("p","",state+" · "+items.filter(x=>x.signal).length+" 个策略触发"),el("div","rotation-key","当日宽度 "+percent(today.value)+" · 近5个交易日门槛 ≤ "+g.threshold+"% · 已取得 "+g.readings.length+"/5 日宽度"));
  const rule=put(el("div","rotation-data"),el("p","note","V2 独立试行：先按方向合并相互包含的日K线，第三根非包含K线收盘确认底分型。中间高低点均低于两侧；分型低点较形成前10个交易日最高价回撤至少5%，中间K线结束时最近3日EMA5至少2日下行，且收盘低于MA5及EMA5。"),el("p","note","破线＝收盘严格高于MA5和EMA5；拐头＝当天两条均线均高于前日。确认后5个交易日内同时满足才产生技术触发；尚未拐头单独提示。触发前出现有效顶分型、跌破分型低点、超时，结束观察；此前已触发记录不追溯删除。只有近5日任一已核实市场宽度≤35%才产生策略触发。参数未回测，非LEI原版。"),sourceLink(d.rankSource),el("p","note","日线采用复权价格计算，再换算至本期收盘价口径；各股票保留40日原始高低收及复权收盘。"),...g.readings.map(x=>put(el("div","report-source"),el("span","",x.date+" · "+percent(x.value)),...x.source.map(sourceLink))));
- return section("signals","TOP30 · 破线拐头扫描",put(el("div","rotation-body"),heading,group("底分型 · 等待破线",watch,"目前没有符合下跌趋势及底分型条件的待破线股票。"),group("已破线 · 等待拐头",turn,"目前没有待拐头股票。"),group(active?"今日策略触发":"今日技术确认（市场过滤未通过）",trigger,"今日没有新技术触发。"),more("此前技术确认（"+prior.length+"）",put(el("div","scan-grid"),...prior.map(card))),more("已结束观察（"+cancelled.length+"）",put(el("div","scan-grid"),...cancelled.map(card))),more("查看全部30家公司",put(el("div","scan-grid"),...items.map(card))),more("规则与数据来源",rule)),"日线 · 收盘确认 · V2 试运行");
+ return section("signals","TOP30 · 破线拐头扫描",put(el("div","rotation-body"),heading,group("底分型 · 等待破线",watch,"目前没有符合下跌趋势及底分型条件的待破线股票。"),group("已破线 · 等待拐头",turn,"目前没有待拐头股票。"),group(active?"今日策略触发":"今日技术确认（市场过滤未通过）",trigger,"今日没有新技术触发。"),more("此前技术确认（"+prior.length+"）",put(el("div","scan-grid"),...prior.map(card))),more("已结束观察（"+cancelled.length+"）",put(el("div","scan-grid"),...cancelled.map(card))),more("查看全部30家公司",put(el("div","scan-grid"),...items.map(card))),more("规则与数据来源",rule),r.signalReplay?signalReplay(r.signalReplay):null),"日线 · 收盘确认 · V2 试运行");
 }
 function display(r){const root=$("report");root.replaceChildren();const top=el("section","section");top.id="overview";put(top,renderBrief(r));
 const indexTitle=put(el("div","section-head detail-heading"),put(el("div"),el("h2","","指数行情"),el("p","",r.summary)));
@@ -126,6 +144,6 @@ const news=el("article","card");for(const n of r.news||[]){const item=put(el("di
 const discipline=el("article","card report-prose",r.discipline||"");const notes=put(el("div","inset"),el("b","","数据质量说明"));for(const n of r.notes||[])put(notes,el("p","",n));put(discipline,notes);put(root,section("discipline","投资纪律",discipline))}
 function showStatus(text){const n=$("status");n.hidden=!text;n.className="alert";n.textContent=text}
 async function json(path){const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);return r.json()}
-async function choose(d,updateUrl=true){if(!dates.includes(d))return;const seq=++requestSerial;selected=d;$("report-day").value=d;const i=dates.indexOf(d);$("prev").disabled=i===dates.length-1;$("next").disabled=i<=0;$("latest").disabled=i===0;if(updateUrl){const u=new URL(location.href);u.searchParams.set("date",d);history.replaceState(null,"",u)}try{const r=await json("./data/"+encodeURIComponent(d)+".json");if(seq!==requestSerial)return;if(r.date!==d)throw Error("日期不匹配");if(!r.macroOverview||!r.marketRhythm||r.sectorTrends?.items?.length!==11||r.bottomScanner?.items?.length!==30||r.bottomScanner?.version!==2)throw Error("本期报告总览尚未完成");display(r);queueNav();showStatus("")}catch(err){if(seq===requestSerial){$("report").replaceChildren(el("div","card empty-msg","无法读取该交易日，未用其他日期数据替代。"));showStatus(String(err.message))}}}
+async function choose(d,updateUrl=true){if(!dates.includes(d))return;const seq=++requestSerial;selected=d;$("report-day").value=d;const i=dates.indexOf(d);$("prev").disabled=i===dates.length-1;$("next").disabled=i<=0;$("latest").disabled=i===0;if(updateUrl){const u=new URL(location.href);u.searchParams.set("date",d);history.replaceState(null,"",u)}try{const r=await json("./data/"+encodeURIComponent(d)+".json");if(seq!==requestSerial)return;if(r.date!==d)throw Error("日期不匹配");if(!r.macroOverview||!r.marketRhythm||r.sectorTrends?.items?.length!==11||r.bottomScanner?.items?.length!==30||r.bottomScanner?.version!==2)throw Error("本期报告总览尚未完成");if(d>="2026-12-28"){try{const history=await json("./data/replay-2026-12-28.json");if(history.end<=d&&history.version===2)r.signalReplay=history}catch(err){console.warn("Historical replay unavailable",err)}}if(seq!==requestSerial)return;display(r);queueNav();showStatus("")}catch(err){if(seq===requestSerial){$("report").replaceChildren(el("div","card empty-msg","无法读取该交易日，未用其他日期数据替代。"));showStatus(String(err.message))}}}
 async function reload(){const btn=$("refresh");btn.disabled=true;btn.textContent="核对中…";try{const idx=await json("./data/index.json");dates=[...new Set(idx.dates.filter(validDate))].sort().reverse();if(!dates.length)throw Error("无历史日期");const select=$("report-day");select.replaceChildren(...dates.map((d,i)=>{const o=el("option","",d+(i===0?" · 最新":""));o.value=d;return o}));select.disabled=false;$("archive-info").replaceChildren(el("b","",dates.length+" 期报告"),el("small","","仅收盘交易日归档"));const requested=new URLSearchParams(location.search).get("date");await choose(dates.includes(requested)?requested:dates[0],false)}catch(err){showStatus("无法读取最新报告列表，保留当前已加载内容。"+err.message)}finally{btn.disabled=false;btn.textContent="检查新报告"}}
 makeNav();$("report-day").addEventListener("change",e=>choose(e.target.value));$("prev").addEventListener("click",()=>choose(dates[dates.indexOf(selected)+1]));$("next").addEventListener("click",()=>choose(dates[dates.indexOf(selected)-1]));$("latest").addEventListener("click",()=>choose(dates[0]));$("refresh").addEventListener("click",reload);reload();
