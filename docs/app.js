@@ -1,5 +1,5 @@
 "use strict";
-const sections=[["overview","市场总览"],["breadth","市场宽度与情绪"],["cycle","人性周期"],["sectors","市场风格与行业强弱"],["liquidity","资金流动性"],["macro","美联储政策"],["news","重要新闻"],["outlook","短中期趋势研判"],["opportunities","潜在机会"],["stocks","重点个股"],["discipline","投资纪律"]];
+const sections=[["overview","市场总览"],["sectors","行业趋势"],["cycle","人性周期"],["liquidity","资金流动性"],["macro","美联储政策"],["news","重要新闻"],["outlook","短中期趋势研判"],["opportunities","潜在机会"],["stocks","重点个股"],["discipline","投资纪律"]];
 const $=id=>document.getElementById(id);
 const el=(tag,cls="",text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
 const put=(parent,...children)=>{for(const child of children)if(child!=null)parent.append(child);return parent};
@@ -64,16 +64,45 @@ function renderBrief(r){
  const macroGrid=put(el("div","macro-brief-grid"),policy,put(el("div","inflation-grid"),inflation(macro.cpi,"CPI"),inflation(macro.pce,"PCE")));
  return put(el("div","market-brief"),headline,pulse,state,macroGrid,el("p","brief-footnote","VIX、贪婪指数、宽度采用本期收盘数据；宏观数据采用本期已公布的最近读数。会议与数据日程为官方计划，可能调整。"));
 }
+const pp=v=>(v>0?"+":"")+Number(v).toFixed(2)+"个百分点";
+const signed2=v=>(v>0?"+":"")+Number(v).toFixed(2)+"%";
+function more(label,...body){return put(el("details","folded-detail"),el("summary","",label),...body)}
+function sectorRotation(r){
+ const data=r.sectorTrends,list=data.items;
+ const max=Math.max(.5,...list.map(x=>Math.abs(x.relative5)));
+ const lead=list[0],trail=list.at(-1),improved=[...list].sort((a,b)=>b.strengthChange-a.strengthChange)[0];
+ const weakening=[...list].sort((a,b)=>a.strengthChange-b.strengthChange)[0];
+ const sentence=(lead.relative5>0?lead.label+"领跑大盘":"所有板块均落后大盘")+"；"+(improved.strengthChange>0?improved.label+"相对强度改善最多":"各行业相对强度均未改善")+"；"+(weakening.strengthChange<0?weakening.label+"相对强度回落最多":trail.label+"相对表现最弱")+"。";
+ const summary=put(el("article","rotation-summary"),el("p","",sentence),put(el("div","rotation-key"),el("span","", "标普500 ETF 近5日 "+signed2(data.benchmark.return5)),el("span","", "绿：跑赢 · 红：跑输")));
+ const grid=el("div","rotation-grid");
+ for(const x of list){
+  const pos=x.relative5>=0;
+  const stateColor=x.state==="strengthening"?"strengthening":x.state==="recovering"?"recovering":x.state==="weakening"?"weakening":x.state==="cooling"?"cooling":"stable";
+  const tile=el("article","rotation-tile "+stateColor);
+  const bar=el("div","rotation-bar");const fill=el("i",pos?"bar-positive":"bar-negative");fill.style.width=Math.abs(x.relative5)/max*50+"%";if(!pos)fill.style.right="50%";else fill.style.left="50%";put(bar,fill);
+  const state=el("span","rotation-state",x.stateLabel);const header=put(el("div","rotation-title"),put(el("div"),el("strong","",x.label),el("small","",x.symbol)),state);
+  const outcome=put(el("div","rotation-outcome"),put(el("div"),el("small","","近5日"),el("b",x.return5>=0?"positive":"negative",signed2(x.return5))),put(el("div"),el("small","","相对大盘"),el("b",pos?"positive":"negative",pp(x.relative5).replace("个百分点","pp"))));
+  const tip=put(el("div","rotation-mini"),el("span","","较前5日相对强度"),el("b",x.strengthChange>=.5?"positive":x.strengthChange<=-.5?"negative":"muted",pp(x.strengthChange).replace("个百分点","pp")));
+  put(tile,header,outcome,bar,tip);put(grid,tile);
+ }
+ const details=el("div","rotation-data");
+ put(details,el("p","note","使用行业 ETF 与 SPY 的复权收盘数据。近5日相对表现 = 行业近5日收益 − SPY近5日收益；相对强度变化 = 最近5日相对表现 − 前5日相对表现。变化≥0.5个百分点记为增强，≤−0.5记为转弱；相对表现±0.25个百分点区分领先与落后。pp = 百分点。不是资金净流入或买卖信号。"));
+ put(details,el("p","note",data.dates[0]+" 至 "+data.date+" · 11个交易日收盘点"));
+ const links=el("div","rotation-source-links");for(const x of [data.benchmark,...list])put(links,sourceLink({name:x.symbol+" 历史复权行情",url:x.source.url}));put(details,links);
+ const sectorQuotes=more("查看行业ETF原始行情",rows(r.sectors));
+ const breadthDetails=more("查看市场宽度和情绪明细",rows(r.breadth));
+ return section("sectors","行业趋势与轮动",put(el("div","rotation-body"),summary,grid,more("计算口径与数据来源",details),sectorQuotes,breadthDetails),"11 大行业 · 按近5日相对大盘表现排序");
+}
 function display(r){const root=$("report");root.replaceChildren();const top=el("section","section");top.id="overview";put(top,renderBrief(r));
 const indexTitle=put(el("div","section-head detail-heading"),put(el("div"),el("h2","","指数行情"),el("p","",r.summary)));
 const grid=el("div","quotes-grid");for(const reading of r.markets||[])put(grid,tile(reading));put(top,indexTitle,grid);put(root,top);
-put(root,section("breadth","市场宽度与情绪",put(el("article","card"),rows(r.breadth)),"成分股占比 · 不混用等权行业B与股票等权指标"));
+put(root,sectorRotation(r));
 const stages=el("div","steps");for(const [i,label] of ["恐慌抛售","底部衰竭","快速反弹","二次回踩","趋势确认","情绪过热"].entries()){let step=el("div","step"+(r.phaseIndex===i?" current":""));put(step,el("div","step-circle",String(i+1)),el("span","",label));put(stages,step)}put(root,section("cycle","市场人性周期",put(el("article","card"),stages,el("p","",r.phase||"数据不足，不强制归类。"))));
-put(root,section("sectors","市场风格与行业强弱",put(el("article","card"),rows(r.sectors)),r.technicals?.length?"行业ETF · 收盘价、日涨跌及可复算EMA8":"行业ETF · 正式收盘价与日涨跌"),section("liquidity","资金流动性",put(el("article","card"),rows(r.liquidity),el("p","note","净流动性代理 = WALCL − TGA − ON RRP（统一十亿美元），不等于资金流。")),"FRED · 同日口径"),section("macro","美联储政策雷达",put(el("article","card"),rows(r.macro),el("p","note","点阵图为预测，不是政策承诺。")),"政策与预测标注发布日期"));
+put(root,section("liquidity","资金流动性",put(el("article","card"),rows(r.liquidity),el("p","note","净流动性代理 = WALCL − TGA − ON RRP（统一十亿美元），不等于资金流。")),"FRED · 同日口径"),section("macro","美联储政策雷达",put(el("article","card"),rows(r.macro),el("p","note","点阵图为预测，不是政策承诺。")),"政策与预测标注发布日期"));
 const news=el("article","card");for(const n of r.news||[]){const item=put(el("div","news-item"),el("div","news-meta",n.at+" · "+(n.source?.name||"")));const a=sourceLink({name:n.title,url:n.source?.url});if(a){a.className="news-title";put(item,a)}else put(item,el("div","news-title",n.title));put(item,el("p","",n.note));put(news,item)}if(!news.children.length)put(news,el("p","note","未取得可靠同期新闻。"));put(root,section("news","重要新闻",news,"本期市场事件；无法核实定价时不作判断"),textSection("outlook","短中期趋势研判",r.outlook),textSection("opportunities","潜在投资机会",r.opportunities));const stocks=el("div","quotes-grid");for(const reading of r.stocks||[])put(stocks,tile(reading));const stockBody=el("div");put(stockBody,stocks);if(r.technicals?.length)put(stockBody,put(el("article","card tech-card"),el("h3","","技术指标（复权日线）"),rows(r.technicals)));put(root,section("stocks","重点个股观察",stockBody,"GOOG 是 Alphabet Class C，与 GOOGL 严格区分"));
 const discipline=el("article","card report-prose",r.discipline||"");const notes=put(el("div","inset"),el("b","","数据质量说明"));for(const n of r.notes||[])put(notes,el("p","",n));put(discipline,notes);put(root,section("discipline","投资纪律",discipline))}
 function showStatus(text){const n=$("status");n.hidden=!text;n.className="alert";n.textContent=text}
 async function json(path){const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);return r.json()}
-async function choose(d,updateUrl=true){if(!dates.includes(d))return;const seq=++requestSerial;selected=d;$("report-day").value=d;const i=dates.indexOf(d);$("prev").disabled=i===dates.length-1;$("next").disabled=i<=0;$("latest").disabled=i===0;if(updateUrl){const u=new URL(location.href);u.searchParams.set("date",d);history.replaceState(null,"",u)}try{const r=await json("./data/"+encodeURIComponent(d)+".json");if(seq!==requestSerial)return;if(r.date!==d)throw Error("日期不匹配");if(!r.macroOverview||!r.marketRhythm)throw Error("本期宏观总览尚未完成");display(r);queueNav();showStatus("")}catch(err){if(seq===requestSerial){$("report").replaceChildren(el("div","card empty-msg","无法读取该交易日，未用其他日期数据替代。"));showStatus(String(err.message))}}}
+async function choose(d,updateUrl=true){if(!dates.includes(d))return;const seq=++requestSerial;selected=d;$("report-day").value=d;const i=dates.indexOf(d);$("prev").disabled=i===dates.length-1;$("next").disabled=i<=0;$("latest").disabled=i===0;if(updateUrl){const u=new URL(location.href);u.searchParams.set("date",d);history.replaceState(null,"",u)}try{const r=await json("./data/"+encodeURIComponent(d)+".json");if(seq!==requestSerial)return;if(r.date!==d)throw Error("日期不匹配");if(!r.macroOverview||!r.marketRhythm||r.sectorTrends?.items?.length!==11)throw Error("本期报告总览尚未完成");display(r);queueNav();showStatus("")}catch(err){if(seq===requestSerial){$("report").replaceChildren(el("div","card empty-msg","无法读取该交易日，未用其他日期数据替代。"));showStatus(String(err.message))}}}
 async function reload(){const btn=$("refresh");btn.disabled=true;btn.textContent="核对中…";try{const idx=await json("./data/index.json");dates=[...new Set(idx.dates.filter(validDate))].sort().reverse();if(!dates.length)throw Error("无历史日期");const select=$("report-day");select.replaceChildren(...dates.map((d,i)=>{const o=el("option","",d+(i===0?" · 最新":""));o.value=d;return o}));select.disabled=false;$("archive-info").replaceChildren(el("b","",dates.length+" 期报告"),el("small","","仅收盘交易日归档"));const requested=new URLSearchParams(location.search).get("date");await choose(dates.includes(requested)?requested:dates[0],false)}catch(err){showStatus("无法读取最新报告列表，保留当前已加载内容。"+err.message)}finally{btn.disabled=false;btn.textContent="检查新报告"}}
 makeNav();$("report-day").addEventListener("change",e=>choose(e.target.value));$("prev").addEventListener("click",()=>choose(dates[dates.indexOf(selected)+1]));$("next").addEventListener("click",()=>choose(dates[dates.indexOf(selected)-1]));$("latest").addEventListener("click",()=>choose(dates[0]));$("refresh").addEventListener("click",reload);reload();

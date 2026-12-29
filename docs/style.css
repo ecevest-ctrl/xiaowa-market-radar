@@ -171,3 +171,51 @@ button,select{-webkit-tap-highlight-color:transparent}
  .archive-controls #latest,.archive-info{display:none}
  .mobile-nav-wrap{margin-bottom:10px;padding-block:5px}
 }
+
+/* Sector rotation: direct relative-strength view, raw metrics on demand. */
+.rotation-body{display:grid;gap:10px}
+.rotation-summary{border:1px solid #35574e;border-radius:12px;background:#172c2a;padding:15px 17px}
+.rotation-summary p{font-size:17px;font-weight:650;line-height:1.55;margin:0 0 7px;color:#e3f4eb}
+.rotation-key{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 14px;font-size:12px;color:#b1c9c1}
+.rotation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rotation-tile{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:13px;min-width:0}
+.rotation-tile.strengthening{border-top:2px solid #62d6b0}
+.rotation-tile.weakening{border-top:2px solid #f17e90}
+.rotation-tile.recovering,.rotation-tile.cooling{border-top:2px solid #e9bc72}
+.rotation-title{display:flex;justify-content:space-between;align-items:flex-start;gap:5px;margin-bottom:13px}
+.rotation-title strong{font-size:16px;line-height:1.35;color:var(--text)}
+.rotation-title small{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.2}
+.rotation-state{font-size:11px;font-weight:650;line-height:1.3;white-space:nowrap;padding:4px 6px;border-radius:5px;background:#253548;color:#b8c6d0}
+.strengthening .rotation-state{background:#25483d;color:#8de9c6}
+.weakening .rotation-state{background:#492c39;color:#ffa9b5}
+.recovering .rotation-state,.cooling .rotation-state{background:#3c3528;color:#efc789}
+.rotation-outcome{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-variant-numeric:tabular-nums;align-items:start}
+.rotation-outcome small{font-size:11px;color:var(--muted);display:block}
+.rotation-outcome b{font-size:clamp(15px,2vw,23px);line-height:1.6;white-space:nowrap;letter-spacing:-.035em}
+.rotation-outcome>div:last-child{text-align:right}
+.rotation-bar{height:8px;position:relative;background:#263548;border-radius:5px;margin:7px 0 9px}
+.rotation-bar::before{content:"";position:absolute;left:50%;height:12px;top:-2px;background:#7a8a99;width:1px;z-index:1}
+.rotation-bar i{display:block;position:absolute;height:8px;border-radius:4px}
+.bar-positive{background:#62d6b0}.bar-negative{background:#f17e90}
+.rotation-mini{display:flex;align-items:baseline;justify-content:space-between;gap:4px;font-size:10px;color:var(--muted)}
+.rotation-mini b{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.folded-detail{border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:0 13px}
+.folded-detail summary{cursor:pointer;padding:12px 0;font-size:13px;color:#b2c7db;font-weight:650}
+.folded-detail[open] summary{border-bottom:1px solid var(--border)}
+.rotation-data{padding:3px 2px 14px}
+.rotation-data .note{margin:8px 0}
+.rotation-source-links{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:12px}
+@media(max-width:1000px){.rotation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){
+ .rotation-summary{padding:12px}.rotation-summary p{font-size:15px}.rotation-key{font-size:11px}
+ .rotation-grid{gap:7px}
+ .rotation-tile{padding:10px 8px;border-radius:10px}
+ .rotation-title{margin-bottom:9px;align-items:center}
+ .rotation-title strong{font-size:13px}.rotation-title small{font-size:10px}
+ .rotation-state{font-size:10px;padding:3px 4px}
+ .rotation-outcome small{font-size:10px}.rotation-outcome b{font-size:16px}
+ .rotation-mini{font-size:10px;gap:2px;flex-wrap:wrap}
+ .rotation-mini b{font-size:11px}
+ .rotation-bar{height:6px;margin:5px 0 7px}.rotation-bar i{height:6px}.rotation-bar::before{height:10px}
+}
+@media(max-width:350px){.rotation-title{flex-wrap:wrap}.rotation-outcome b{font-size:14px}.rotation-tile{padding:9px 7px}}
