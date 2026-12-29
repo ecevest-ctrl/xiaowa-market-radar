@@ -15,7 +15,30 @@ function tile(r){const t=el("article","quote report-tile");put(t,put(el("div","c
 function rows(items){const table=el("div","report-table");for(const r of items||[]){const l=put(el("div"),el("b","",r.label),quality(r));if(r.detail)put(l,el("small","",r.detail));put(l,sources(r));const right=put(el("div","report-val"),el("b","",fmt(r)));if(change(r))put(right,el("small",tone(r),change(r)));put(table,put(el("div","report-row"),l,right))}return table}
 function section(id,title,body,subtitle=""){const sec=el("section","section");sec.id=id;const heading=put(el("div"),el("h2","",title));if(subtitle)put(heading,el("p","",subtitle));return put(sec,put(el("div","section-head"),heading),body)}
 function textSection(id,title,text){return section(id,title,el("article","card report-prose",text||"数据不足，无法判断。"))}
-function makeNav(){for(const [id,label] of sections){for(const nav of [$("navigation"),$("mobile-navigation")]){const a=el("button","nav",label);a.addEventListener("click",()=>$(id)?.scrollIntoView({behavior:"smooth"}));put(nav,a)}}}
+const reducedMotion=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function goTo(id){$(id)?.scrollIntoView({behavior:reducedMotion()?"instant":"smooth",block:"start"})}
+function makeNav(){for(const [id,label] of sections){for(const nav of [$("navigation"),$("mobile-navigation")]){const a=el("button","nav",label);a.dataset.section=id;a.addEventListener("click",()=>goTo(id));put(nav,a)}}$("mobile-date").addEventListener("click",()=>goTo("archive"))}
+let currentSection="",navFrame=0;
+function updateActiveNav(){
+  navFrame=0;const wrap=document.querySelector(".mobile-nav-wrap");
+  const threshold=wrap.getBoundingClientRect().height+36;
+  let active=sections[0][0];
+  for(const [id] of sections){const sec=$(id);if(sec&&sec.getBoundingClientRect().top<=threshold)active=id;}
+  if(window.scrollY>0&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-3)active=sections.at(-1)[0];
+  if(active===currentSection)return;currentSection=active;
+  for(const a of document.querySelectorAll("[data-section]")){
+    const on=a.dataset.section===active;a.classList.toggle("selected",on);
+    if(on)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");
+  }
+  const nav=$("mobile-navigation"),activeChip=nav.querySelector(".selected");
+  if(activeChip&&nav.clientWidth){
+    const left=activeChip.getBoundingClientRect().left-nav.getBoundingClientRect().left+nav.scrollLeft;
+    const target=left-(nav.clientWidth-activeChip.offsetWidth)/2;
+    nav.scrollTo({left:Math.max(0,target),behavior:reducedMotion()?"instant":"smooth"});
+  }
+}
+function queueNav(){if(!navFrame)navFrame=requestAnimationFrame(updateActiveNav)}
+window.addEventListener("scroll",queueNav,{passive:true});window.addEventListener("resize",queueNav);
 function display(r){const root=$("report");root.replaceChildren();const top=el("section","section");top.id="overview";const hero=el("div","hero"),copy=el("div","hero-copy");put(copy,el("div","hero-label",r.date+" · "+r.session),el("h2","","市场全景"),el("p","",r.summary));let t="—";try{t=new Intl.DateTimeFormat("zh-SG",{timeZone:"Asia/Singapore",dateStyle:"medium",timeStyle:"short"}).format(new Date(r.createdAt))}catch{}put(copy,el("div","hero-notice","归档时间："+t+" SGT · 双源 / 单源 / 缺失分别标记"));const radar=put(el("div","radar-circle"),el("span","ring2"),el("span","ring3"),el("b","",r.breadth?.find(x=>x.label.includes("MA50"))?.value??"—"),el("em","","标普500 · MA50 (%)"));put(hero,copy,put(el("div","hero-radar"),radar));const grid=el("div","quotes-grid");for(const reading of r.markets||[])put(grid,tile(reading));put(top,hero,grid);put(root,top);
 put(root,section("breadth","市场宽度与情绪",put(el("article","card"),rows(r.breadth)),"成分股占比 · 不混用等权行业B与股票等权指标"));
 const stages=el("div","steps");for(const [i,label] of ["恐慌抛售","底部衰竭","快速反弹","二次回踩","趋势确认","情绪过热"].entries()){let step=el("div","step"+(r.phaseIndex===i?" current":""));put(step,el("div","step-circle",String(i+1)),el("span","",label));put(stages,step)}put(root,section("cycle","市场人性周期",put(el("article","card"),stages,el("p","",r.phase||"数据不足，不强制归类。"))));
@@ -24,6 +47,6 @@ const news=el("article","card");for(const n of r.news||[]){const item=put(el("di
 const discipline=el("article","card report-prose",r.discipline||"");const notes=put(el("div","inset"),el("b","","数据质量说明"));for(const n of r.notes||[])put(notes,el("p","",n));put(discipline,notes);put(root,section("discipline","投资纪律",discipline))}
 function showStatus(text){const n=$("status");n.hidden=!text;n.className="alert";n.textContent=text}
 async function json(path){const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);return r.json()}
-async function choose(d,updateUrl=true){if(!dates.includes(d))return;const seq=++requestSerial;selected=d;$("report-day").value=d;const i=dates.indexOf(d);$("prev").disabled=i===dates.length-1;$("next").disabled=i<=0;$("latest").disabled=i===0;if(updateUrl){const u=new URL(location.href);u.searchParams.set("date",d);history.replaceState(null,"",u)}try{const r=await json("./data/"+encodeURIComponent(d)+".json");if(seq!==requestSerial)return;if(r.date!==d)throw Error("日期不匹配");display(r);showStatus("")}catch(err){if(seq===requestSerial){$("report").replaceChildren(el("div","card empty-msg","无法读取该交易日，未用其他日期数据替代。"));showStatus(String(err.message))}}}
+async function choose(d,updateUrl=true){if(!dates.includes(d))return;const seq=++requestSerial;selected=d;$("report-day").value=d;const i=dates.indexOf(d);$("prev").disabled=i===dates.length-1;$("next").disabled=i<=0;$("latest").disabled=i===0;if(updateUrl){const u=new URL(location.href);u.searchParams.set("date",d);history.replaceState(null,"",u)}try{const r=await json("./data/"+encodeURIComponent(d)+".json");if(seq!==requestSerial)return;if(r.date!==d)throw Error("日期不匹配");display(r);queueNav();showStatus("")}catch(err){if(seq===requestSerial){$("report").replaceChildren(el("div","card empty-msg","无法读取该交易日，未用其他日期数据替代。"));showStatus(String(err.message))}}}
 async function reload(){const btn=$("refresh");btn.disabled=true;btn.textContent="核对中…";try{const idx=await json("./data/index.json");dates=[...new Set(idx.dates.filter(validDate))].sort().reverse();if(!dates.length)throw Error("无历史日期");const select=$("report-day");select.replaceChildren(...dates.map((d,i)=>{const o=el("option","",d+(i===0?" · 最新":""));o.value=d;return o}));select.disabled=false;$("archive-info").replaceChildren(el("b","",dates.length+" 期报告"),el("small","","仅收盘交易日归档"));const requested=new URLSearchParams(location.search).get("date");await choose(dates.includes(requested)?requested:dates[0],false)}catch(err){showStatus("无法读取最新报告列表，保留当前已加载内容。"+err.message)}finally{btn.disabled=false;btn.textContent="检查新报告"}}
 makeNav();$("report-day").addEventListener("change",e=>choose(e.target.value));$("prev").addEventListener("click",()=>choose(dates[dates.indexOf(selected)+1]));$("next").addEventListener("click",()=>choose(dates[dates.indexOf(selected)-1]));$("latest").addEventListener("click",()=>choose(dates[0]));$("refresh").addEventListener("click",reload);reload();

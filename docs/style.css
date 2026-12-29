@@ -8,3 +8,89 @@
 @media(max-width:550px){.quotes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quote:last-child{grid-column:auto}.stage-title{font-size:27px}.discipline-grid{grid-template-columns:1fr}.candidate{grid-template-columns:1fr 1fr;gap:10px}.candidate .quiet-btn{justify-self:end}.steps:before{top:29px}.step.current small{font-size:10px}.section-head p{font-size:13px}.hero h2{font-size:24px}.news-title{font-size:15px}.news-meta{font-size:12px}}
 .archive-toolbar{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px;padding:16px 20px}.archive-toolbar label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}.archive-toolbar select{color:var(--text);background:#101c2a;border:1px solid #41566d;border-radius:8px;font:inherit;padding:10px;min-width:215px}.archive-controls{display:flex;gap:7px;flex-wrap:wrap}.archive-controls button{padding:10px 12px}.archive-info{margin-left:auto;text-align:right}.archive-info small{display:block;color:var(--muted);font-size:12px}.quality{font-size:11px;border-radius:4px;padding:3px 5px;color:#b9c8d7;background:#26374a;white-space:nowrap}.quality.double{color:#a6f3d2;background:#214a3e}.quality.single{color:#e9bc72;background:#463a28}.quality.missing{color:#a9b5c4;background:#263240}.report-tile .card-top{align-items:flex-start;font-size:14px}.report-source{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:12px;color:var(--muted);margin-top:8px;line-height:1.4}.report-source a{color:#91b9ed}.report-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--border)}.report-row:last-child{border-bottom:0}.report-row small{display:block;font-size:12px;color:var(--muted);margin-top:4px}.report-val{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.report-val b{font-size:19px}.report-val small.positive{color:var(--green)}.report-val small.negative{color:var(--red)}.report-prose{line-height:1.8}.report-prose .inset p{margin-top:9px}@media(max-width:550px){.archive-toolbar{align-items:stretch;padding:13px;gap:9px}.archive-toolbar>div:first-child,.archive-toolbar select{width:100%}.archive-controls{width:100%}.archive-controls button{flex:1;padding:9px 5px;font-size:12px}.archive-info{margin:0;text-align:left;display:flex;gap:10px;align-items:center}.report-tile .card-top{font-size:12px}.report-source{font-size:11px}.report-val b{font-size:16px}}
 .report-row .quality{margin-left:8px}.tech-card{margin-top:14px}.mobile-nav .nav{width:auto;flex:none}.report-tile p{margin:6px 0}.archive-toolbar select:disabled{opacity:.6}
+
+/* Mobile browser layout: sticky, swipeable section navigation and readable data. */
+.mobile-nav-wrap{display:none}
+button,select{-webkit-tap-highlight-color:transparent}
+.report-tile,.report-row>div:first-child,.hero-copy,.section-head>div{min-width:0}
+.report-source a,.report-source span,.quote-extra,.report-row small,.report-prose,.news-item p{overflow-wrap:anywhere}
+.report-tile .card-top>span:first-child{min-width:0;overflow-wrap:anywhere}
+.report-tile .quality{flex-shrink:0}
+.report-row>div:first-child{flex:1}
+.report-val{flex-shrink:0}
+.archive-toolbar select{max-width:100%}
+@media(max-width:800px){
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:0}
+  body{font-size:16px}
+  main{padding:calc(18px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(26px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));min-width:0}
+  .topbar{align-items:center;gap:12px;margin-bottom:18px}
+  .topbar h1{font-size:clamp(23px,6vw,29px)}
+  .topbar p{font-size:13px}
+  .refresh{min-height:44px;padding:10px 12px;font-size:13px;flex-shrink:0}
+  .archive-toolbar{margin-bottom:12px;padding:14px;gap:10px;align-items:stretch;scroll-margin-top:78px}
+  .archive-toolbar>div:first-child{flex:1 1 100%;min-width:0}
+  .archive-toolbar select{width:100%;min-width:0;min-height:46px;font-size:16px}
+  .archive-controls{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .archive-controls button{min-width:0;min-height:44px;padding:8px 4px;font-size:13px;white-space:normal;line-height:1.2}
+  .archive-info{margin:0;display:flex;align-items:center;gap:10px;text-align:left}
+  .archive-info b{font-size:13px}.archive-info small{font-size:12px}
+  .mobile-nav-wrap{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;align-items:center;gap:8px;margin:0 -4px 14px;padding:8px 4px;background:var(--bg);border-bottom:1px solid var(--border);box-shadow:0 8px 12px -10px #000b}
+  .mobile-date{flex:0 0 auto;min-height:44px;min-width:58px;background:#203a3c;border:1px solid #35584e;color:#a7f3d2;border-radius:9px;font-size:13px;font-weight:700;padding:0 8px}
+  .mobile-nav{position:relative;display:flex;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;padding:0;margin:0;gap:6px;-webkit-overflow-scrolling:touch}
+  .mobile-nav::-webkit-scrollbar{display:none}
+  .mobile-nav .nav{flex:0 0 auto;width:auto;min-height:44px;margin:0;padding:0 13px;border-radius:9px;font-size:14px;align-items:center;white-space:nowrap}
+  .mobile-nav .nav.selected{background:#254940;border-color:#406b60;color:#a7f3d2}
+  .section{scroll-margin-top:calc(74px + env(safe-area-inset-top,0px));margin-bottom:25px}
+  .hero{padding:19px;min-height:0;gap:15px;align-items:flex-start}
+  .hero-label{font-size:12px;line-height:1.5}
+  .hero h2{font-size:26px;margin:9px 0}
+  .hero p{font-size:15px;line-height:1.65}
+  .hero-notice{font-size:12px;line-height:1.6;margin-top:12px}
+  .quotes-grid{gap:9px;margin-top:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .quote{padding:13px 11px}
+  .quote-value{font-size:clamp(18px,4.9vw,23px);line-height:1.25;overflow-wrap:anywhere;margin:8px 0 5px}
+  .report-tile .card-top{font-size:13px;gap:5px;line-height:1.4;align-items:flex-start}
+  .quality{font-size:10px;line-height:1.2;padding:4px 5px}
+  .report-source{gap:5px 8px;font-size:12px;line-height:1.5}
+  .report-source a{padding-block:2px}
+  .quote-extra{font-size:12px;line-height:1.6}
+  .section-head{margin-bottom:10px}
+  .section-head h2{font-size:21px;line-height:1.35}
+  .section-head p{font-size:13px;line-height:1.5}
+  .card{padding:15px}
+  .report-row{gap:10px;align-items:flex-start;padding:12px 0}
+  .report-row>div:first-child{font-size:14px;line-height:1.55}
+  .report-row .quality{margin-left:6px;display:inline-flex;vertical-align:middle}
+  .report-row small{font-size:12px;line-height:1.5}
+  .report-val{max-width:46%;white-space:normal;text-align:right;overflow-wrap:anywhere}
+  .report-val b{font-size:17px;line-height:1.3}
+  .report-prose{font-size:15px;line-height:1.75}
+  .news-title{font-size:16px;line-height:1.6}
+  .news-item p{font-size:14px;line-height:1.65}
+  .steps{padding:12px 2px;gap:3px}
+  .steps:before{top:28px}
+  .step-circle{width:32px;height:32px}
+  .step{font-size:12px;line-height:1.35}
+}
+@media(max-width:550px){
+  main{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr);padding:17px;gap:10px}
+  .hero-radar{display:block;width:100%}
+  .radar-circle{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;width:100%;height:auto;min-height:44px;padding:8px 14px;border-radius:9px;background:#1a3847;border-color:#38596b;box-shadow:none}
+  .radar-circle .ring2,.radar-circle .ring3{display:none}
+  .radar-circle b{font-size:25px;color:#a7f3d2}
+  .radar-circle em{font-size:13px}
+  .quotes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quote:last-child{grid-column:auto}
+  .step{font-size:11px}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 4px;padding:8px 0}
+  .steps:before{display:none}
+  .step-circle{width:33px;height:33px}
+  .step.current .step-circle{box-shadow:0 0 0 3px #37665b}
+}
+@media(max-width:360px){
+  .topbar{gap:7px}.topbar h1{font-size:22px}.refresh{padding:9px;font-size:12px}
+  .quote{padding:10px 8px}.report-tile .card-top{font-size:12px}.quote-value{font-size:18px}
+  .report-val b{font-size:16px}.archive-controls button{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
