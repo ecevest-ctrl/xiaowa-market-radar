@@ -20,15 +20,47 @@ class ScannerTests(unittest.TestCase):
         rows=[{"date":d,"high":v+1,"low":v-1,"close":v,"adj":v} for d,v in zip(self.dates,values)]
         return b.scan("TEST",rows,self.dates[-1-offset],self.source,u.is_session,active)
     def test_watch_and_trigger(self):
-        values=[100]*37+[85,80,86]
-        self.assertEqual(self.scan(values)["state"],"watch")
-        values=[100]*36+[85,80,86,100]
+        self.assertEqual(self.scan([100]*37+[85,80,86])["state"],"watch")
+        turn=self.scan([100]*36+[85,80,86,100])
+        self.assertEqual(turn["state"],"turn")
+        self.assertTrue(turn["aboveBoth"])
+        self.assertFalse(turn["maRising"])
+        self.assertFalse(turn["signal"])
+        values=[100]*35+[85,80,86,100,101]
         self.assertEqual(self.scan(values)["state"],"trigger")
         self.assertTrue(self.scan(values)["signal"])
         self.assertFalse(self.scan(values,False)["signal"])
-        self.assertEqual(self.scan([100]*35+[85,80,86,100,101])["state"],"confirmed")
+        self.assertEqual(self.scan([100]*34+[85,80,86,100,101,102])["state"],"confirmed")
     def test_breach_invalidates(self):
-        self.assertEqual(self.scan([100]*35+[85,80,86,100,75])["state"],"none")
+        x=self.scan([100]*35+[85,80,86,100,75])
+        self.assertEqual(x["state"],"invalidated")
+        self.assertEqual(x["pattern"]["cancelReason"],"lower_low")
+        self.assertFalse(x["signal"])
+    def test_opposite_top_invalidates_before_trigger(self):
+        x=self.scan([100]*35+[85,80,86,89,87])
+        self.assertEqual(x["state"],"invalidated")
+        self.assertEqual(x["pattern"]["cancelReason"],"opposite_top")
+        self.assertFalse(x["signal"])
+    def test_shallow_pullback_rejected(self):
+        x=self.scan([100]*37+[99,98,99.5])
+        self.assertEqual(x["state"],"none")
+        self.assertFalse(x["lastBottom"]["qualified"])
+        self.assertLess(x["lastBottom"]["drawdown"],5)
+    def test_inclusion_merged_in_direction(self):
+        bars=[];high=[110,105,104,107];low=[100,90,92,95];close=[105,95,100,105]
+        self.assertTrue(b.append_candle(bars,0,high,low,close))
+        self.assertTrue(b.append_candle(bars,1,high,low,close))
+        self.assertFalse(b.append_candle(bars,2,high,low,close))
+        self.assertEqual((bars[-1]["high"],bars[-1]["low"]),(104,90))
+        self.assertTrue(b.append_candle(bars,3,high,low,close))
+        self.assertEqual(b.fractal(bars),"bottom")
+    def test_single_day_selloff_rejected_for_amd(self):
+        report=json.loads((u.DATA/"2026-12-28.json").read_text())
+        amd=next(x for x in report["bottomScanner"]["items"] if x["symbol"]=="AMD")
+        self.assertEqual(amd["lastBottom"]["bottomDate"],"2026-12-22")
+        self.assertEqual(amd["lastBottom"]["emaDownDays"],1)
+        self.assertFalse(amd["lastBottom"]["qualified"])
+        self.assertNotIn(amd["state"],("watch","turn","trigger"))
     def test_gate_no_lookahead(self):
         def r(day,value):return {"date":day,"breadth":[{"label":"标普500 高于 MA50","at":day,"value":value,"source":[self.source]}]}
         self.assertEqual(b.gate(self.day,[r("2026-12-28",51.5),r("2026-12-29",20)],u.is_session)["state"],"unconfirmed")
