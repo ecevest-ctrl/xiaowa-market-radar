@@ -4,6 +4,8 @@ on:
   schedule:
     # UTC 00:37 = 新加坡 08:37；对应美股周一至周五收盘后的次日晨间。
     - cron: '37 0 * * 2-6'
+    - cron: '37 2 * * 2-6'
+    - cron: '07 4 * * 2-6'
   push:
     branches: [main]
     paths:

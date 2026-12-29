@@ -31,10 +31,15 @@ def reading(label,value,day,sources=(),change=None,unit="",detail=""):
 def missing(label,day,note="未取得可核实数据"): return reading(label,None,day,detail=note)
 def read_url(url,timeout=16,headers=None):
     req=Request(url,headers={"User-Agent":UA,"Accept":"application/json,text/html,text/csv,application/xml,*/*",**(headers or {})})
-    with urlopen(req,timeout=timeout) as r:
-        content=r.read(8_000_001)
-        if len(content)>8_000_000: raise ValueError("源响应过大")
-        return content.decode("utf-8","replace")
+    for i in range(2):
+        try:
+            with urlopen(req,timeout=timeout) as r:
+                content=r.read(8_000_001)
+                if len(content)>8_000_000: raise ValueError("源响应过大")
+                return content.decode("utf-8","replace")
+        except (URLError,TimeoutError) as exc:
+            if i or (isinstance(exc,HTTPError) and exc.code not in (408,429,500,502,503,504)):raise
+            time.sleep(1.5)
 def fetch_json(url): return json.loads(read_url(url))
 def attempt(name,fn,default=None):
     try:return fn()
@@ -65,9 +70,15 @@ def latest_completed(now):
     while not is_session(d):d-=dt.timedelta(days=1)
     return d
 def yahoo(symbol,day):
+    for host in ("query1","query2"):
+        try:return yahoo_host(symbol,day,host)
+        except Exception as exc:
+            if host=="query2":raise
+            warn("Yahoo 第一接口 "+symbol,exc)
+def yahoo_host(symbol,day,host):
     # Raw OHLC close is the displayed quote. Adjusted series is for indicators only.
     query=urlencode({"interval":"1d","range":"2y","includePrePost":"false"})
-    url="https://query1.finance.yahoo.com/v8/finance/chart/"+quote(symbol,safe="")+"?"+query
+    url="https://"+host+".finance.yahoo.com/v8/finance/chart/"+quote(symbol,safe="")+"?"+query
     result=fetch_json(url)["chart"]["result"][0]
     meta=result["meta"];timestamps=result["timestamp"];q=result["indicators"]["quote"][0]
     adj=result["indicators"].get("adjclose",[{}])[0].get("adjclose",[])
@@ -146,10 +157,19 @@ def twelve(symbol,day):
     except Exception:
         # URL may contain secrets; never log it.
         return None
+def chartexchange(symbol,day):
+    url="https://chartexchange.com/symbol/nasdaq-"+symbol.lower()+"/historical/"
+    for tr in re.findall(r"<tr\b[^>]*>(.*?)</tr>",read_url(url),re.I|re.S):
+        cells=[strip_html(x) for x in re.findall(r"<td\b[^>]*>(.*?)</td>",tr,re.I|re.S)]
+        if len(cells)>=5 and cells[0]==str(day):
+            return float(cells[4].replace(",","")),src("ChartExchange",url)
+    raise ValueError("无目标交易日收盘")
 def verify_second(symbol,day,value):
     secondary=attempt("独立价格核对 "+symbol,lambda:stooq(symbol,day))
     if secondary and abs(secondary[0]-value)<=.011:return secondary[1]
     if symbol in STOCKS:
+        secondary=attempt("ChartExchange "+symbol,lambda:chartexchange(symbol,day))
+        if secondary and abs(secondary[0]-value)<=.011:return secondary[1]
         secondary=twelve(symbol,day)
         if secondary and abs(secondary[0]-value)<=.011:return secondary[1]
     return None
@@ -183,8 +203,25 @@ def watchtower(day):
         nd20,nd50=map(float,b.groups())
         results.extend([reading(BREADTH[3],nd50,day,source,unit="%"),reading(BREADTH[4],nd20,day,source,unit="%")])
     else:results.extend(missing(x,day) for x in BREADTH[3:5])
-    results.extend([missing(BREADTH[5],day),reading("标普500上涨家数",adv,day,source),reading("标普500下跌家数",dec,day,source)])
+    results.extend([reading("标普500上涨家数",adv,day,source),reading("标普500下跌家数",dec,day,source)])
     return results
+def mcclellan(day):
+    url="https://www.mcoscillator.com/market_breadth_data/"
+    text=strip_html(read_url(url))
+    date=re.search(r"NYSE:\s*(\d{1,2}/\d{1,2}/\d{4})",text,re.I)
+    value=re.search(r"(?<!PRIOR )\bMcC\s+OSC\s+(-?[\d,]+)\s*\.\s*(\d{1,3})",text,re.I)
+    if not date or dt.datetime.strptime(date[1],"%m/%d/%Y").date()!=day or not value:raise ValueError("NYSE 宽度日期或读数不匹配")
+    return reading(BREADTH[5],float(value[1].replace(",","")+"."+value[2]),day,[src("McClellan Financial Publications · NYSE Issues",url)])
+def fedwatch_proxy(day):
+    url="https://kairotick.com/markets/fed-rate-probability.html"
+    text=strip_html(read_url(url))
+    stamp=re.search(r"As of (\d{1,2}:\d{2}) UTC, ([A-Za-z]+ \d{1,2}, \d{4})",text)
+    odds=re.search(r"Futures price a ([\d.]+)% chance that the Fed (.+?)(?<=\d{4})\.",text)
+    if not stamp or not odds:raise ValueError("未取得带日期的期货概率")
+    at=dt.datetime.strptime(stamp[2]+" "+stamp[1],"%B %d, %Y %H:%M").replace(tzinfo=UTC)
+    v=float(odds[1])
+    if at.astimezone(NY).date()!=day or not 0<=v<=100:raise ValueError("概率日期或读数不匹配")
+    return reading("下次 FOMC 最可能决策概率（联邦基金期货）",v,day,[src("Kairotick · 30日联邦基金期货",url)],unit="%",detail=odds[2]+"；"+at.isoformat()+"；简化 FedWatch 方法，非 CME 官方概率")
 def breadth_app(day):
     url="https://breadth.app/breadth/sp500";text=strip_html(read_url(url))
     md=re.search(r"Delayed\s*[—–-]\s*([A-Za-z]+\s+\d+)(?:,?\s+(\d{4}))?\s+close",text,re.I)
@@ -275,7 +312,7 @@ def macro(day,previous,fed_items):
         if v:
             d=max(v);prior=sorted(v)[-2] if len(v)>1 else None;out.append(reading(label,v[d],d,[src("FRED "+k,"https://fred.stlouisfed.org/series/"+k)],unit="%",detail=f"较 {prior} {v[d]-v[prior]:+.3f} 个百分点" if prior else "最近观察日"))
         else:out.append(missing(label,day))
-    out.append(missing("CME FedWatch 最新市场定价",day,"没有可核实的概率；不根据新闻推算"))
+    out.append(attempt("联邦基金期货市场定价",lambda:fedwatch_proxy(day),missing("下次 FOMC 市场定价概率",day)))
     return out
 def phase(m,breadth,vix,price):
     if not m or not all(valid(m.get(k)) for k in ("sma20","sma50","rsi14")) or not valid(price):return -1,"数据不足，无法确定市场阶段。"
@@ -309,11 +346,11 @@ def create_report(day):
     markets=[quote_reading(k,n,day,quotes[k],unit="%" if k=="^TNX" else "",check=k in ("^GSPC","^IXIC","^DJI")) for k,n in MARKETS.items()]
     stocks=[quote_reading(k,k,day,quotes[k],unit="USD",required_double=k=="GOOG",check=k!="GOOG") for k in STOCKS]
     sectors=[quote_reading(k,k+" "+label,day,quotes[k]) for k,label in SECTORS.items()]+[quote_reading(k,k+" "+label,day,quotes[k]) for k,label in STYLE.items()]
-    breadth=attempt("WatchTower",lambda:watchtower(day),[missing(x,day) for x in BREADTH[:6]])
+    breadth=attempt("WatchTower",lambda:watchtower(day),[missing(x,day) for x in BREADTH[:5]])
+    breadth.append(attempt("McClellan",lambda:mcclellan(day),missing(BREADTH[5],day)))
     detail=attempt("Breadth.app",lambda:breadth_app(day))
     if detail:breadth.append(detail)
     breadth.append(attempt("CNN Fear & Greed",lambda:fear(day),missing(BREADTH[6],day)))
-    breadth.append(missing("Breadth.app 首页仪表盘原始读数",day,"静态抓取未取得可核实原始仪表盘读数；不自行换算"))
     b=next((r["value"] for r in breadth if r["label"]==BREADTH[0]),None)
     spm=metrics(sp);vix=next((x["value"] for x in markets if x["label"]=="VIX"),None);phase_idx,phase_text=phase(spm,b,vix,sp[-1]["adj"])
     previous=prior_report(day)
@@ -333,12 +370,46 @@ def create_report(day):
     note=[f"本期成功取得 {sum(bool(x) for x in quotes.values())}/{len(quotes)} 个日线序列。","关键GOOG必须两独立来源一致；单源数据明确标记，日期不符或未收盘不归档。","阶段规则未回测；技术指标只基于复权历史，不能等同买卖信号。","未自动读取Breadth.app首页渲染仪表盘；替代指标不等于行业等权B。"]
     if WARNINGS:note.append(f"有 {len(WARNINGS)} 项来源未取得或校验失败；见 GitHub Actions 日志，不使用假值。")
     return {"date":str(day),"createdAt":dt.datetime.now(UTC).isoformat(),"session":f"美东常规交易时段 · {close_hour(day)}:00 收盘","summary":summary,"markets":markets,"breadth":breadth,"stocks":stocks,"sectors":sectors,"liquidity":liquid,"macro":policy,"news":news,"phase":phase_text,"phaseIndex":phase_idx,"technicals":tech,"outlook":"短期条件：回踩时MA20及宽度能否保持，VIX是否抬升；中期条件：MA200、宽度与长端收益率是否共振。未回测规则不产生确定概率。","opportunities":"当前仅覆盖指定观察池；缺少最新估值财报及全市场筛选，不生成入场价、止损或目标。","discipline":"只以完成常规交易时段的数据为准；不以单日涨跌确认趋势，不把缺失数据当信号。","notes":note}
+def assert_complete(report, automated=False):
+    """Fail closed for any missing mandatory series, source, or dated numeric reading."""
+    day=dt.date.fromisoformat(report["date"]); errors=[]
+    required={"markets":set(MARKETS.values()),"breadth":set(BREADTH),"stocks":set(STOCKS),
+              "sectors":{k+" "+v for k,v in SECTORS.items()},
+              "liquidity":{"美联储总资产","财政部TGA","隔夜逆回购","净流动性代理"},
+              "macro":{"联邦基金目标利率下限","联邦基金目标利率上限","2年美债"}}
+    def has_source(s):return isinstance(s,dict) and bool(s.get("name")) and str(s.get("url","")).startswith("https://")
+    for group,labels in required.items():
+        rows=report.get(group,[])
+        present={x.get("label","").split("（十亿美元）")[0] for x in rows}
+        errors.extend(group+" 缺少 "+x for x in sorted(labels-present))
+        for row in rows:
+            label=row.get("label","?")
+            if not valid(row.get("value")):errors.append(group+" 空值 "+label)
+            if not row.get("source") or not all(has_source(z) for z in row["source"]):errors.append(group+" 无有效来源 "+label)
+            try:
+                observed=dt.date.fromisoformat(row["at"])
+                if observed>day or (group in ("markets","stocks","sectors","breadth") and observed!=day) or (group=="liquidity" and (day-observed).days>14):raise ValueError()
+            except (ValueError,KeyError,TypeError):errors.append(group+" 日期无效 "+label)
+            if group in ("markets","stocks","sectors") and row.get("unit")!="%" and not valid(row.get("change")):errors.append(group+" 缺涨跌 "+label)
+            if group=="stocks" and label=="GOOG" and len({z.get("url","").split("/")[2] for z in row.get("source",[]) if has_source(z)})<2:errors.append("GOOG 未通过双源校验")
+    macro_rows=report.get("macro",[])
+    if not any("FOMC" in x.get("label","") and x.get("at")==str(day) for x in macro_rows):errors.append("缺少当日 FOMC 市场定价")
+    if sum("利率预期中位数" in x.get("label","") for x in macro_rows)<2:errors.append("缺少 SEP 点阵图")
+    if not report.get("news") or not all(has_source(n.get("source")) and n.get("title") and n.get("at") for n in report["news"]):errors.append("同期新闻缺来源")
+    tech=report.get("technicals",[])
+    if automated:
+        if len(tech)<13:errors.append("GOOG 技术指标不完整")
+        if not {k+" "+v for k,v in STYLE.items()}<={x.get("label") for x in report.get("sectors",[])}:errors.append("市场风格不完整")
+        if any("EMA8" not in x.get("detail","") for x in report.get("sectors",[]) if x.get("label","").split(" ")[0] in SECTORS):errors.append("行业 EMA8 不完整")
+    for row in tech:
+        if not valid(row.get("value")) or not row.get("source") or not all(has_source(z) for z in row["source"]) or row.get("at")!=str(day):errors.append("技术指标无有效数据 "+row.get("label",""))
+    if errors:raise ValueError("日报不完整，拒绝发布：\n"+"\n".join(errors))
 def main():
     args=argparse.ArgumentParser();args.add_argument("--date",help="指定已结束的美国交易日 YYYY-MM-DD");args.add_argument("--force-index",action="store_true",help="只重建已有历史日期索引");x=args.parse_args()
     if x.force_index:index_data();return
     now=dt.datetime.now(UTC);latest=latest_completed(now);day=dt.date.fromisoformat(x.date) if x.date else latest
     if day>latest or not is_session(day):raise SystemExit("拒绝非交易日或尚未收盘的日期")
     p=DATA/(str(day)+".json")
-    if p.exists():print(f"{day} 已归档，保留原始版本。");index_data();return
-    r=create_report(day);immutable_write(p,r);index_data();print(f"{day}: verified-session report saved; {len(WARNINGS)} source warnings")
+    if p.exists():assert_complete(json.loads(p.read_text()));print(f"{day} 已归档，保留原始版本。");index_data();return
+    r=create_report(day);assert_complete(r,automated=True);immutable_write(p,r);index_data();print(f"{day}: verified-session report saved; {len(WARNINGS)} source warnings")
 if __name__=="__main__":main()

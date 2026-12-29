@@ -116,12 +116,21 @@
     },
     {
       "label": "费城半导体指数",
-      "value": null,
-      "change": null,
+      "value": 9825.07,
+      "change": 0.84,
       "unit": "",
-      "source": [],
+      "source": [
+        {
+          "name": "Nasdaq · 指数提供方",
+          "url": "https://indexes.nasdaq.com/Index/Overview/sox"
+        },
+        {
+          "name": "Yahoo Finance · 17:15最终收盘",
+          "url": "https://finance.yahoo.com/quote/%5ESOX/?guccounter=1"
+        }
+      ],
       "at": "2026-12-28",
-      "detail": ""
+      "detail": "前收 9,743.25；收盘确认后指数值"
     }
   ],
   "breadth": [
@@ -197,12 +206,17 @@
     },
     {
       "label": "McClellan Oscillator",
-      "value": null,
+      "value": 154.031,
       "change": null,
       "unit": "",
-      "source": [],
+      "source": [
+        {
+          "name": "McClellan Financial Publications · NYSE Issues",
+          "url": "https://www.mcoscillator.com/market_breadth_data/"
+        }
+      ],
       "at": "2026-12-28",
-      "detail": ""
+      "detail": "NYSE issues振荡器，最终读数"
     },
     {
       "label": "标普500上涨家数",
@@ -374,140 +388,248 @@
   "sectors": [
     {
       "label": "XLC 通信服务",
-      "value": null,
-      "change": null,
-      "unit": "",
-      "source": [],
+      "value": 117.0,
+      "change": -0.87,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance · 正式收盘",
+          "url": "https://finance.yahoo.com/quote/XLC/history/"
+        }
+      ],
       "at": "2026-12-28",
-      "detail": ""
+      "detail": "正式收盘；前收 118.03 美元"
     },
     {
       "label": "XLE 能源",
-      "value": null,
-      "change": null,
-      "unit": "",
-      "source": [],
+      "value": 62.3,
+      "change": 0.35,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance · 正式收盘",
+          "url": "https://finance.yahoo.com/quote/XLE/history/"
+        },
+        {
+          "name": "Investing.com · 历史日线",
+          "url": "https://www.investing.com/etfs/spdr-energy-select-sector-fund-historical-data"
+        }
+      ],
       "at": "2026-12-28",
-      "detail": ""
+      "detail": "正式收盘；前收 62.08 美元"
     },
     {
       "label": "XLI 工业",
-      "value": null,
-      "change": null,
-      "unit": "",
-      "source": [],
+      "value": 169.66,
+      "change": 0.0,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "ChartExchange · 16:00 收盘",
+          "url": "https://chartexchange.com/symbol/nyse-xli/trade-flow/"
+        },
+        {
+          "name": "Investing.com · 历史日线",
+          "url": "https://www.investing.com/etfs/industrial-sector-spdr-trust-historical-data"
+        }
+      ],
       "at": "2026-12-28",
-      "detail": ""
+      "detail": "正式收盘；前收 169.66 美元"
     },
     {
       "label": "XLK 信息技术",
-      "value": null,
-      "change": null,
-      "unit": "",
-      "source": [],
+      "value": 167.34,
+      "change": -0.13,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance · 正式收盘",
+          "url": "https://finance.yahoo.com/quote/XLK/history/"
+        }
+      ],
       "at": "2026-12-28",
-      "detail": ""
+      "detail": "正式收盘；前收 167.56 美元"
     },
     {
       "label": "XLF 金融",
-      "value": null,
-      "change": null,
-      "unit": "",
-      "source": [],
+      "value": 55.98,
+      "change": -0.21,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance · 正式收盘",
+          "url": "https://finance.yahoo.com/quote/XLF/history/?filter=history&frequency=1d"
+        },
+        {
+          "name": "Investing.com · 历史日线",
+          "url": "https://www.investing.com/etfs/financial-select-sector-spdr-fund-historical-data"
+        }
+      ],
       "at": "2026-12-28",
-      "detail": ""
+      "detail": "正式收盘；前收 56.10 美元"
     },
     {
       "label": "XLY 可选消费",
-      "value": null,
-      "change": null,
-      "unit": "",
-      "source": [],
+      "value": 118.51,
+      "change": -0.42,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance · 正式收盘",
+          "url": "https://finance.yahoo.com/quote/XLY/chart/"
+        }
+      ],
       "at": "2026-12-28",
-      "detail": ""
+      "detail": "正式收盘；前收 119.01 美元"
     },
     {
       "label": "XLP 必需消费",
-      "value": null,
-      "change": null,
-      "unit": "",
-      "source": [],
+      "value": 89.29,
+      "change": 0.31,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance · 正式收盘",
+          "url": "https://finance.yahoo.com/quote/XLP/?.tsrc=fin-srch"
+        },
+        {
+          "name": "Investing.com · 历史日线",
+          "url": "https://www.investing.com/etfs/spdr---consumer-staples-historical-data"
+        }
+      ],
       "at": "2026-12-28",
-      "detail": ""
+      "detail": "正式收盘；前收 89.01 美元"
     },
     {
       "label": "XLV 医疗",
-      "value": null,
-      "change": null,
-      "unit": "",
-      "source": [],
+      "value": 181.35,
+      "change": -0.07,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance · 正式收盘",
+          "url": "https://finance-nimbus-production.finance.yahoo.com/quote/XLV/history/"
+        },
+        {
+          "name": "Investing.com · 历史日线",
+          "url": "https://www.investing.com/etfs/spdr---health-care-historical-data"
+        }
+      ],
       "at": "2026-12-28",
-      "detail": ""
+      "detail": "正式收盘；前收 181.48 美元"
     },
     {
       "label": "XLB 原材料",
-      "value": null,
-      "change": null,
-      "unit": "",
-      "source": [],
+      "value": 49.87,
+      "change": 0.28,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance · 正式收盘",
+          "url": "https://finance.yahoo.com/quote/XLB/history/?p=XLB"
+        },
+        {
+          "name": "Investing.com · 历史日线",
+          "url": "https://www.investing.com/etfs/spdr-materials-select-sector-etf-historical-data"
+        }
+      ],
       "at": "2026-12-28",
-      "detail": ""
+      "detail": "正式收盘；前收 49.73 美元"
     },
     {
       "label": "XLU 公用事业",
-      "value": null,
-      "change": null,
-      "unit": "",
-      "source": [],
+      "value": 43.63,
+      "change": -0.14,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance · 正式收盘",
+          "url": "https://finance.yahoo.com/quote/XLU/history/"
+        }
+      ],
       "at": "2026-12-28",
-      "detail": ""
+      "detail": "正式收盘；前收 43.69 美元"
     },
     {
       "label": "XLRE 房地产",
-      "value": null,
-      "change": null,
-      "unit": "",
-      "source": [],
+      "value": 45.18,
+      "change": 0.02,
+      "unit": "USD",
+      "source": [
+        {
+          "name": "Yahoo Finance · 正式收盘",
+          "url": "https://au.finance.yahoo.com/quote/XLRE/history/"
+        }
+      ],
       "at": "2026-12-28",
-      "detail": ""
+      "detail": "正式收盘；前收 45.17 美元"
     }
   ],
   "liquidity": [
     {
       "label": "美联储总资产（十亿美元）",
-      "value": null,
+      "value": 6758.063,
       "change": null,
       "unit": "",
-      "source": [],
-      "at": "2026-12-28",
-      "detail": ""
+      "source": [
+        {
+          "name": "FRED WALCL",
+          "url": "https://fred.stlouisfed.org/graph/?g=fyhG"
+        }
+      ],
+      "at": "2026-12-23",
+      "detail": "最近已公布的同一周三观察值；WALCL及WDTGAL 12/28发布"
     },
     {
       "label": "财政部TGA（十亿美元）",
-      "value": null,
+      "value": 872.525,
       "change": null,
       "unit": "",
-      "source": [],
-      "at": "2026-12-28",
-      "detail": ""
+      "source": [
+        {
+          "name": "FRED WDTGAL",
+          "url": "https://fred.stlouisfed.org/graph/?graph_id=1290093"
+        }
+      ],
+      "at": "2026-12-23",
+      "detail": "最近已公布的同一周三观察值；WALCL及WDTGAL 12/28发布"
     },
     {
       "label": "隔夜逆回购（十亿美元）",
-      "value": null,
+      "value": 1.415,
       "change": null,
       "unit": "",
-      "source": [],
-      "at": "2026-12-28",
-      "detail": ""
+      "source": [
+        {
+          "name": "FRED RRPONTSYD",
+          "url": "https://fred.stlouisfed.org/series/RRPONTSYD"
+        }
+      ],
+      "at": "2026-12-23",
+      "detail": "最近已公布的同一周三观察值；WALCL及WDTGAL 12/28发布"
     },
     {
       "label": "净流动性代理（十亿美元）",
-      "value": null,
+      "value": 5884.123,
       "change": null,
       "unit": "",
-      "source": [],
-      "at": "2026-12-28",
-      "detail": ""
+      "source": [
+        {
+          "name": "FRED WALCL",
+          "url": "https://fred.stlouisfed.org/graph/?g=fyhG"
+        },
+        {
+          "name": "FRED WDTGAL",
+          "url": "https://fred.stlouisfed.org/graph/?graph_id=1290093"
+        },
+        {
+          "name": "FRED RRPONTSYD",
+          "url": "https://fred.stlouisfed.org/series/RRPONTSYD"
+        }
+      ],
+      "at": "2026-12-23",
+      "detail": "最近已公布的同一周三观察值；WALCL及WDTGAL 12/28发布；WALCL−WDTGAL−RRPONTSYD",
+      "verification": "derived"
     }
   ],
   "macro": [
@@ -568,13 +690,18 @@
       "detail": ""
     },
     {
-      "label": "最新 FedWatch 概率",
-      "value": null,
+      "label": "下次 FOMC 加息25bp概率（FedWatch）",
+      "value": 83,
       "change": null,
-      "unit": "",
-      "source": [],
+      "unit": "%",
+      "source": [
+        {
+          "name": "Reuters · CME FedWatch",
+          "url": "https://www.reuters.com/world/india/gold-slips-firm-dollar-fed-rate-hike-bets-weigh-2026-12-28/"
+        }
+      ],
       "at": "2026-12-28",
-      "detail": ""
+      "detail": "2027-01-27会议加息25bp概率；当日报道的时点数据，不是官方收盘固定值"
     },
     {
       "label": "2年美债",
@@ -617,7 +744,10 @@
   "discipline": "不把单日涨跌当作趋势反转；收盘价与夜盘报价严格分开，缺失指标不产生交易信号。",
   "notes": [
     "GOOG 与标普、纳指综合、道指收盘价已交叉核对。",
-    "行业ETF、资金流动性、部分宽度与技术指标尚未取得可靠同日读数，留空。",
-    "宽度各供应商定义可能不同。12月28日与24日宽度不同来源，不据此计算精确日变动。"
-  ]
+    "宽度各供应商定义可能不同。12月28日与24日宽度不同来源，不据此计算精确日变动。",
+    "12/29补录：逐项补齐原先缺失的收盘行情、行业ETF、市场宽度、资金流动性与利率预期；原始版本保存在Git历史中。",
+    "行业ETF不同来源的盘中及收盘快照有差异，采用明确标注正式收盘的来源；未交叉一致者标单源。",
+    "周频或事件型数据使用当日已公布的最近观察日，不用日报日期替代数据日期。"
+  ],
+  "revisedAt": "2026-12-29"
 }

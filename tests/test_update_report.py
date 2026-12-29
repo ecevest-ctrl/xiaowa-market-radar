@@ -33,7 +33,7 @@ class ArchiveTests(unittest.TestCase):
             self.assertEqual(len(result["source"]),2)
             self.assertEqual(result["change"],-1.19)
     def test_sources_must_agree_to_cent(self):
-        with patch.object(r,"stooq",return_value=(290.16,r.src("Stooq","https://stooq.com"))),patch.object(r,"twelve",return_value=None):
+        with patch.object(r,"stooq",return_value=(290.16,r.src("Stooq","https://stooq.com"))),patch.object(r,"twelve",return_value=None),patch.object(r,"chartexchange",return_value=None):
             self.assertIsNone(r.verify_second("GOOG",dt.date(2026,12,28),285.76))
     def test_no_overwrite(self):
         with tempfile.TemporaryDirectory() as d:
@@ -48,9 +48,25 @@ class ArchiveTests(unittest.TestCase):
         for day in idx["dates"]:
             report=json.loads((data/(day+".json")).read_text())
             self.assertEqual(report["date"],day)
+            r.assert_complete(report)
             for f in ["markets","breadth","stocks","sectors","liquidity","macro","news","phase","outlook","opportunities","discipline"]:self.assertIn(f,report)
             for q in report["stocks"]:
                 if q["label"]=="GOOG" and q["value"] is not None:self.assertGreaterEqual(len(q["source"]),2)
+    def test_missing_data_blocks_publication(self):
+        d=json.loads((r.DATA/"2026-12-28.json").read_text())
+        d["breadth"][0]["value"]=None
+        with self.assertRaisesRegex(ValueError,"空值"):r.assert_complete(d)
+        d=json.loads((r.DATA/"2026-12-28.json").read_text())
+        d["stocks"][0]["source"]=[]
+        with self.assertRaisesRegex(ValueError,"无有效来源"):r.assert_complete(d)
+    def test_new_sources_date_validation(self):
+        day=dt.date(2026,12,28)
+        with patch.object(r,"read_url",return_value="<h3>NYSE: 12/28/2026</h3><td>McC OSC</td><td>154</td><td>. 031</td>"):
+            self.assertEqual(r.mcclellan(day)["value"],154.031)
+            with self.assertRaises(ValueError):r.mcclellan(day-dt.timedelta(days=1))
+        with patch.object(r,"read_url",return_value="Futures price a 84.0% chance that the Fed raises its rate by 0.25 points to 4.25–4.50% on January 27, 2027. As of 23:31 UTC, December 28, 2026."):
+            self.assertEqual(r.fedwatch_proxy(day)["value"],84.0)
+            with self.assertRaises(ValueError):r.fedwatch_proxy(day-dt.timedelta(days=1))
     def test_adjustment_required(self):
         rows=[{"adj":None}]
         self.assertEqual(r.metrics(rows),{})
